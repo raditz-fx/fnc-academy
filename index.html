@@ -1865,6 +1865,41 @@
   .panel p+.field,.panel p+.fgrid,.panel p+.grid{margin-top:12px;}
 
   @media(prefers-reduced-motion:reduce){ *{animation-duration:.01ms!important;transition-duration:.01ms!important;} }
+
+  /* ===== V41: halaman baca dan progres belajar ===== */
+  a.fi-head{text-decoration:none;color:inherit;} .fi-chev.kanan{font-size:22px;line-height:1;transform:none!important;}
+  .utama{cursor:pointer;} a.utama-baca{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;}
+  .baca-kep{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;margin-bottom:4px;}
+  .baca-kep button{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0;border:0;background:none;color:var(--slate);font-size:14px;cursor:pointer;}
+  .baca-kep button[hidden]{display:none;} .baca-kep button:hover{color:var(--orange-deep);}
+  .baca-grid h1{margin:4px 0 8px;font-size:24px;line-height:1.3;font-weight:600;overflow-wrap:anywhere;}
+  .baca-ket{margin:0 0 16px;font-size:13px;color:var(--gray);}
+  .baca-grid article{min-width:0;} .baca-grid .feed-cover{width:100%;border-radius:6px;display:block;max-height:none;} .baca-grid .btn{margin-top:18px;}
+  .baca-grid .feed-body{margin-top:18px;font-size:16px;line-height:1.7;} .baca-wm{margin-top:18px;font-size:12px;color:var(--gray);}
+  .baca-lain{margin-top:32px;} .baca-lain h2{margin:0 0 2px;font-size:16px;font-weight:600;} .baca-lain .kb:last-child{border-bottom:0;}
+  #baca-isi .feed-empty .btn{margin-top:14px;}
+  @media(min-width:901px){ .baca-grid{display:grid;grid-template-columns:minmax(0,740px) minmax(300px,1fr);gap:44px;align-items:start;} .baca-lain{margin-top:8px;} .baca-grid h1{font-size:28px;} }
+  .feed-body.tegak i{font-style:normal;color:inherit!important;} .mj .feed-body{margin-top:12px;font-size:14px;} .mj{scroll-margin-top:124px;}
+  .fi-head:hover,html[data-tema="gelap"] .fi-head:hover{background:none;} .fi-head:hover h4{color:var(--orange-deep);}
+  .maju{background:var(--naik);border-radius:8px;padding:16px;margin:4px 0 16px;} .maju p{margin:0;font-size:13px;color:var(--gray);overflow-wrap:anywhere;}
+  .maju-atas{display:flex;justify-content:space-between;gap:12px;font-size:14px;} .maju-atas b{font-weight:600;}
+  .maju-bar{height:6px;border-radius:3px;background:var(--line);margin:12px 0;overflow:hidden;} .maju-bar i{display:block;height:100%;background:var(--orange);}
+  .maju-bawah .btn{width:100%;margin-top:12px;}
+  @media(min-width:901px){ .maju-bawah{display:flex;align-items:center;justify-content:space-between;gap:20px;} .maju-bawah .btn{width:auto;margin:0;flex:0 0 auto;} }
+  .mj-baris{display:flex;align-items:center;gap:4px;} .mj .fi-head{flex:1;min-width:0;padding:12px 0;align-items:center;}
+  .mj .fi-info h4{margin:0 0 3px;} .mj-info{display:flex;gap:10px;font-size:12px;color:var(--gray);} .mj-ket.t{color:var(--orange-deep);} .mj-ket.s{color:var(--win);}
+  .mj-bulat{flex:0 0 44px;width:44px;height:44px;margin-left:-9px;display:grid;place-items:center;border:0;background:none;padding:0;cursor:pointer;position:relative;color:var(--hal);font-size:13px;}
+  .mj-bulat::before{content:'';position:absolute;inset:9px;border-radius:50%;border:2px solid var(--gray);} .mj-bulat.t::before{border-color:var(--orange);} .mj-bulat.s::before{background:var(--win);border-color:var(--win);}
+  .mj-bulat .ik{position:relative;width:16px;height:16px;} .mj-foto{border:0;padding:0;width:100%;max-width:560px;}
+  .mj-aksi{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;} .mj .fi-isi .feed-pad{padding-left:39px;} @media(max-width:560px){ .mj .fi-isi .feed-pad{padding-left:0;} .mj-aksi .btn{flex:1;white-space:nowrap;} }
+
+  /* widget TradingView: garis tepinya dipotong, isinya sejajar dengan tepi halaman */
+  #mk-daftar,.kal-tv-kotak{position:relative;overflow:hidden;} #mk-daftar iframe,.kal-tv-kotak iframe{position:absolute;left:-3px;top:-3px;width:calc(100% + 6px);height:calc(100% + 6px);border:0;}
+  #mk-daftar.sempit{margin:0 -15px;} .kal-tv-kotak iframe{background:none;color-scheme:light;}
+  @media(max-width:900px){ #kal-tv{margin:0 -15px;} }
+  #akses-baris[hidden]{display:none;} #akses-baris{padding-bottom:4px;} #akses-baris span{font-size:14px;color:var(--slate);} .ann-baris{margin-top:8px;}
+  @media(min-width:901px){ .brd{grid-template-columns:minmax(0,1fr) 360px;column-gap:48px;} .brd-kabar{grid-column:1;grid-row:1;margin-top:0;} .brd-pasar{grid-column:2;grid-row:1;margin-top:0;} }
+  @media(min-width:901px) and (max-width:1060px){ .brd{grid-template-columns:minmax(0,1fr) 310px;column-gap:32px;} }
 </style>
 </head>
 <body>
@@ -2050,8 +2085,8 @@
         trading kamu sendiri.
       </p>
       <ul>
-        <li><b>Beranda</b> &mdash; harga real-time &amp; chart semua pair</li>
-        <li><b>Berita</b> &mdash; update market &amp; jadwal news penting</li>
+        <li><b>Beranda</b> &mdash; harga pair dan berita terbaru</li>
+        <li><b>Market</b> &mdash; berita dan kalender ekonomi</li>
         <li><b>Jurnal &amp; Statistik</b> &mdash; catat trade, win rate dan P/L dihitung otomatis</li>
         <li><b>Kalkulator</b> &mdash; ukuran lot dari risiko, nilai pip, cek R:R</li>
         <li data-khusus-kelas><b>Kelas</b> &mdash; pilihan kelas &amp; keanggotaan FNC</li>
@@ -2113,16 +2148,10 @@
     <!-- BERANDA -->
     <div class="view active" id="v-beranda">
       <div id="akses-baris"></div>
-      <nav class="pintasan" id="pintasan" aria-label="Pintasan"></nav>
       <div id="ann-slot"></div>
       <div class="brd">
         <div class="brd-pasar" id="mk-wrap"></div>
         <div class="brd-kabar" id="beranda-body"></div>
-        <aside class="brd-sisi">
-          <div id="rilis-slot"></div>
-          <div id="member-slot"></div>
-          <div id="komunitas-slot"></div>
-        </aside>
       </div>
     </div>
 
@@ -2161,6 +2190,7 @@
           <button class="seg-btn active" type="button" data-mt="umum">Private</button>
           <button class="seg-btn" type="button" data-mt="eks">Eksklusif <svg class=ik aria-hidden=true><use href=#i-kunci></use></svg></button>
         </div>
+        <div id="maju-slot"></div>
         <div class="cari" id="cari-mt-box"><span class="ic"><svg class=ik aria-hidden=true><use href=#i-cari></use></svg></span><input type="search" id="cari-mt" placeholder="Cari judul atau isi..." autocomplete="off"><button class="hapus" type="button" aria-label="Hapus pencarian">&times;</button></div>
         <div class="cari-info" id="cari-mt-info" hidden></div>
         <div class="saring" id="saring-mt"></div>
@@ -2350,6 +2380,13 @@ EURUSD | buy | 1.0850 | 1.0820 | 1.0910 | be</pre>
           </div>
         </div>
       </div>
+    </div>
+
+    <!-- HALAMAN BACA -->
+    <div class="view" id="v-baca">
+      <div class="baca-kep"><button type="button" onclick="window.__bacaKembali()"><span aria-hidden="true">&#8592;</span><span id="baca-asal">Berita</span></button>
+        <button type="button" id="baca-bagi" onclick="window.__bacaBagi(this)" hidden><svg class=ik aria-hidden=true><use href=#i-tautan></use></svg> Bagikan</button></div>
+      <div id="baca-isi"></div>
     </div>
 
     <!-- ANALISA (EKSKLUSIF) -->
@@ -3392,6 +3429,7 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
     return d;
   }
   async function fetchJSON(url){
+    if(BERAT().indexOf(url)>=0){ try{ const d=await ambilTersimpan(url); if(d) return d; }catch(e){} }
     const r=await fetch(url+'?t='+Date.now(),{cache:'no-store'});
     if(!r.ok)throw new Error('HTTP '+r.status);
     return await r.json();
@@ -3418,7 +3456,8 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
     'WHO KTT QRIS SBN EV PHK THR WNI DKI DJP BPS KEK RUU ESDM MUI SKK FNC DXY USOIL TVL TP SL RR SMC ICT EMA RSI MACD').split(' ');
   const jdPeta={};
   'Januari Februari Maret April Mei Juni Juli Agustus September Oktober November Desember Senin Selasa Rabu Kamis Jumat Sabtu Minggu Indonesia Bitcoin'
-    .split(' ').forEach(w=>{ jdPeta[w.toLowerCase()]={[w]:50}; });
+    .split(' ').concat('OpenAI ChatGPT DeepSeek SpaceX xAI Nvidia Anthropic Google YouTube TikTok WhatsApp Instagram GoTo BlackRock JPMorgan MicroStrategy PayPal iPhone Ethereum Trump Danantara Academy Exclusive Wall Street'.split(' '))
+    .forEach(w=>{ jdPeta[w.toLowerCase()]={[w]:50}; });
   function jdCatat(teks,peta){
     const re=/(^|[.!?:"\u201C\n]\s*|[\s(\/-])([A-Za-z][A-Za-z0-9'\u2019]*)/g; let m;
     /* baris yang seluruhnya huruf besar bukan rujukan yang baik */
@@ -3499,7 +3538,7 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
               'Sudah Punya Kode? Masukkan di Profil</button>')+
         '</div>'+
         '<p class="lk-nb">Sudah gabung tapi kodenya lupa? Chat admin lewat '+
-        '<b>Tanya admin</b> di Beranda.</p>'+
+        '<b>Tanya admin</b> di halaman Informasi.</p>'+
       '</div>';
     const latar=lkLatar(teaser);
     return latar
@@ -3736,8 +3775,11 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
       '<span class="fi-chev">&#9660;</span></div>';
   }
   function tombolLagi(elId,sisa){
-    return '<button class="lagi" data-lagi="'+elId+'">Muat lebih banyak'+
-      '<small>'+sisa+' kiriman lagi</small></button>';
+    const lama=beritaMasihAda(elId), cari=!!(kataCari[elId]||saringAktif[elId]);
+    if(sisa<=0) return '<button type="button" class="lagi" data-lagi="'+elId+'"'+(cari?' data-semua="1"':'')+'>'+
+      (cari?'Cari juga di berita lama':'Muat berita lama')+'</button>';
+    return '<button type="button" class="lagi" data-lagi="'+elId+'">Muat lebih banyak'+
+      '<small>'+(lama?'Berita yang lebih lama':sisa+' kiriman lagi')+'</small></button>';
   }
   /* Menyaring, memotong sesuai halaman, lalu menggambar. */
   function gambarDaftar(elId,semua,buatKartu,kosongTxt){
@@ -3751,7 +3793,7 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
     const pakaiSorotan = (elId==='news-list') && !q && !modeTerkunci[elId] &&
       !saringAktif[elId] && !saringTgl[elId];
     const hasil=(semua||[]).filter(it=>cocok(it,q,elId));
-    const batas=tampil[elId]||PER_HAL;
+    const batas=elId==='mt-list' ? 999 : (tampil[elId]||PER_HAL);
     const potong=hasil.slice(0,batas);
 
     const info=$( (elId==='news-list'?'cari-news':
@@ -3772,20 +3814,20 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
     if(!hasil.length){
       const adaSaring=q||saringAktif[elId]||saringTgl[elId];
       el.innerHTML='<div class="feed-empty">'+
-        (adaSaring?'Tidak ada yang cocok.<br>Coba ubah kata kunci atau penyaringnya.':kosongTxt)+
-        '</div>';
+        (adaSaring?(beritaMasihAda(elId)?'Tidak ada di berita terbaru.':'Tidak ada yang cocok.<br>Coba ubah kata kunci atau penyaringnya.'):kosongTxt)+
+        '</div>'+(beritaMasihAda(elId)?tombolLagi(elId,0):'');
       return;
     }
     let out='';
     if(pakaiSorotan && potong.length){
       const s=potong[0];
-      out+=kartuSorotan(s,'Berita','news','window.__tutupBukaSorotan(this)',true);
+      out+=kartuSorotan(s,'Berita','news');
       out+=potong.slice(1).map((it,i)=>buatKartu(it,i+1)).join('');
     }else{
       out+=potong.map((it,i)=>buatKartu(it,i)).join('');
     }
     if(q)out=tandai(out,q);
-    if(hasil.length>batas)out+=tombolLagi(elId,hasil.length-batas);
+    if(hasil.length>batas||beritaMasihAda(elId))out+=tombolLagi(elId,hasil.length-batas);
     el.innerHTML=out;
   }
 
@@ -3802,8 +3844,100 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
   }
   const pembuatKartu={};                /* cara menggambar tiap daftar */
 
+  /* ---------- HALAMAN BACA (Berita dan Analisa) ---------- */
+  const baca={jenis:'berita',id:'',asal:'news',y:0,dorong:false,muat:false,n:0,judul:document.title};
+  const bacaHal=()=>baca.jenis==='analisa'?'analisa':'news';
+  /* Banyak kiriman ditulis miring seluruhnya. Untuk bacaan panjang itu melelahkan,
+     jadi ditampilkan tegak. Miring yang cuma beberapa kata tetap miring. */
+  function isiBaca(b){
+    const h=waFormat(b), m=(h.match(/<i>[\s\S]*?<\/i>/g)||[]).join('').length;
+    return '<div class="feed-body'+(m>h.length*.4?' tegak':'')+'">'+h+'</div>';
+  }
+  function kepalaBaca(it,label,jenis,adaVideo){
+    const id=String(it.id||'').replace(/[^\w-]/g,'');
+    return kepalaKartu(it,label,adaVideo).replace('<div class="fi-head">','<a class="fi-head" data-baca="'+jenis+'" data-id="'+id+'" href="#'+jenis+'='+id+'">')
+      .replace('<span class="fi-chev">&#9660;</span></div>','<span class="fi-chev kanan" aria-hidden="true">&#8250;</span></a>');
+  }
+  async function bacaCari(jenis,id){
+    const ada=c=>c&&(c.items||[]).filter(x=>x.id===id)[0];
+    const hasil=c=>({it:ada(c),daftar:c.items});
+    if(jenis==='analisa'){
+      if(tier!=='eks') return {kunci:'Analisa Market'};
+      if(!analisaCache){
+        const d=await fetchJSON(ANALISA_URL), s=await bukaIsi(d,await ambilKode());
+        analisaCache={items:urutBaru(s),updated:d.updated,next:tayangBerikut(s)};
+      }
+      return hasil(analisaCache);
+    }
+    if(ada(newsExCache)) return hasil(newsExCache);
+    let c=await loadNewsUmum(); if(ada(c)) return hasil(c);
+    if(tier==='eks'){ try{ const e=await loadNewsEks(); if(ada(e)) return hasil(e); }catch(e){} }
+    else{ try{ if(((await ambilTeaser(NEWS_EX_URL)).teaser||[]).some(x=>x.id===id)) return {kunci:'Berita Eksklusif'}; }catch(e){} }
+    if(c.sisa) c=await beritaLanjut(true);
+    return hasil(c);
+  }
+  function gambarBaca(h){
+    const el=$('baca-isi'), it=h&&h.it, an=baca.jenis==='analisa';
+    $('baca-bagi').hidden=!it;
+    if(!it){
+      el.innerHTML = h&&h.kunci ? panelTerkunci('eks',[],h.kunci)
+        : '<div class="feed-empty">'+(h?'Kiriman ini sudah tidak ada.':'Gagal memuat. Periksa koneksi internetmu.')+'<br>'+
+          (h?'<button type="button" class="btn ghost" onclick="window.__go(\''+bacaHal()+'\')">Lihat '+(an?'analisa':'berita')+' terbaru</button>'
+            :'<button type="button" class="btn ghost" onclick="window.__bacaUlang()">Coba lagi</button>')+'</div>';
+      return;
+    }
+    const imgs=(it.images||[]).filter(Boolean), sampul=it.image||imgs[0]||it.thumb||'', sisa=it.image?imgs:imgs.slice(1);
+    const eks=!!it.__eks, ket=[it.pair,it.bias||it.tag||(an?'Analisa':'Berita'),eks?'Eksklusif':''].filter(Boolean).map(esc).join(', ');
+    const i=h.daftar.indexOf(it), lain=h.daftar.slice(i+1,i+6); 
+    for(let k=0;lain.length<5&&k<i;k++) lain.push(h.daftar[k]);
+    el.innerHTML='<div class="baca-grid"><article>'+
+      '<h1>'+esc(it.title||(an?'Analisa':'Berita'))+'</h1><p class="baca-ket">'+ket+' &middot; '+stempelWaktu(it)+'</p>'+
+      (it.url?blokVideo(it):sampul?'<img class="feed-cover" src="'+esc(sampul)+'" alt="">':'')+
+      isiBaca(it.body)+
+      (it.url?'<button type="button" class="btn" onclick="window.__buka(\''+esc(it.url).replace(/'/g,"\\'")+'\')">'+labelTautan(it)+'</button>':'')+
+      (sisa.length?'<div class="feed-gal">'+sisa.map(s=>'<img src="'+esc(s)+'" alt="" loading="lazy">').join('')+'</div>':'')+
+      ((an||eks)&&profil?'<div class="baca-wm">'+esc(profil.id)+'</div>':'')+'</article>'+
+      (lain.length?'<section class="baca-lain"><h2>'+(an?'Analisa':'Berita')+' lainnya</h2>'+
+        lain.map(x=>barisKabar(x,an?'Analisa':(x.__eks?'Eksklusif':'Berita'),bacaHal(),false)).join('')+'</section>':'')+'</div>';
+    document.title=(it.title||'Berita')+' | FNC Academy';
+  }
+  async function bukaBaca(jenis,id,o){
+    o=o||{}; const kini=halKini(), n=++baca.n;
+    if(kini!=='baca'){
+      baca.asal=o.tautan?(jenis==='analisa'?'analisa':'news'):kini; baca.y=window.scrollY||0; baca.muat=!!o.tautan; baca.dorong=false;
+    }
+    baca.jenis=jenis; baca.id=id;
+    try{ if(!o.mundur){ const u='#'+jenis+'='+encodeURIComponent(id);
+      if(kini==='baca'||o.tautan) history.replaceState(null,'',u); else{ history.pushState(null,'',u); baca.dorong=true; } } }catch(e){}
+    go('baca');
+    $('baca-asal').textContent=baca.asal==='beranda'?'Beranda':HAL[baca.asal]?HAL[baca.asal][0]:'Kembali';
+    $('baca-bagi').hidden=true;
+    $('baca-isi').innerHTML='<div class="skeleton" style="height:28px;width:80%;margin:12px 0"></div><div class="skeleton" style="height:220px"></div>';
+    let h=null; try{ h=await bacaCari(jenis,id); }catch(e){}
+    if(n===baca.n&&halKini()==='baca') gambarBaca(h);
+  }
+  function tutupBaca(){
+    const y=baca.y; baca.n++;
+    if(baca.muat){ go(baca.asal); return; }
+    go(baca.asal,true); try{ window.scrollTo(0,y); }catch(e){}
+  }
+  window.__bacaKembali=()=>{ if(baca.dorong) history.back(); else tutupBaca(); };
+  window.__bacaUlang=()=>bukaBaca(baca.jenis,baca.id,{mundur:true});
+  window.__bacaBagi=t=>{ const h=$('baca-isi').querySelector('h1'); bagikanTautan(tautanKe(baca.jenis,baca.id),h?h.textContent:'FNC Academy',t); };
+  window.addEventListener('popstate',()=>{
+    if($('shell').classList.contains('locked')) return;
+    const m=/^#(berita|analisa)=(.+)$/.exec(location.hash||'');
+    if(m) bukaBaca(m[1],decodeURIComponent(m[2]),{mundur:true});
+    else if(halKini()==='baca') tutupBaca();
+  });
+
   /* buka/tutup kartu */
   document.addEventListener('click',function(e){
+    const bc=e.target.closest('[data-baca]');
+    if(bc&&!e.target.closest('.fi-bagi')){
+      if(e.ctrlKey||e.metaKey||e.shiftKey||!bc.dataset.id) return;   /* buka di tab baru tetap boleh */
+      e.preventDefault(); bukaBaca(bc.dataset.baca,bc.dataset.id); return;
+    }
     const chip=e.target.closest('[data-saring]');
     if(chip){
       const id=chip.dataset.saring;
@@ -3820,7 +3954,9 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
     const lagi=e.target.closest('[data-lagi]');
     if(lagi){
       const id=lagi.dataset.lagi;
-      tampil[id]=(tampil[id]||PER_HAL)+PER_HAL;
+      if(!lagi.dataset.semua) tampil[id]=(tampil[id]||PER_HAL)+PER_HAL;
+      /* Berita terbaru sudah habis ditampilkan: ambil potongan berikutnya. */
+      if(beritaMasihAda(id)&&(lagi.dataset.semua||(daftarPenuh[id]||[]).length<tampil[id])){ muatBeritaLama(lagi,!!lagi.dataset.semua); return; }
       gambarUlang(id);
       return;
     }
@@ -3847,36 +3983,16 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
     daftarPenuh[elId]=items||[];
     modeTerkunci[elId]=false;
     const buat=(it,i)=>{
-      const imgs=(it.images||[]).filter(Boolean);
-      const cover=it.image||imgs[0]||null;
-      const rest=it.image?imgs:imgs.slice(1);
       let tagCls='';
       const bias=(it.bias||'').toLowerCase();
       if(bias.indexOf('bull')>=0)tagCls='bull'; else if(bias.indexOf('bear')>=0)tagCls='bear';
       else if(bias)tagCls='neu';
       const tag=it.bias||it.tag||'';
-      const wm = (kind==='an'||it.__eks) && profil
-        ? '<div class="wm-tag">'+esc(profil.id)+'</div>' : '';
-      const vid = it.url ? blokVideo(it) : '';
       const label=(it.pair?'<span class="feed-tag">'+esc(it.pair)+'</span>':'')+
                   (tag?'<span class="feed-tag '+tagCls+'">'+esc(tag)+'</span>':'')+
                   (it.url&&it.dur?'<span class="feed-tag">'+esc(it.dur)+'</span>':'');
-      /* kiriman paling baru dibiarkan terbuka */
-      const buka = (i===0 && !(kataCari[elId]||'')) ? ' buka' : '';
-      return '<div class="feed-item'+buka+'" data-kid="'+esc(it.id||'')+'">'+wm+
-        kepalaKartu(it,label,!!it.url)+
-        '<div class="fi-isi">'+
-          (vid?'<div class="feed-pad" style="padding-bottom:0;">'+vid+'</div>':'')+
-          (!vid&&cover?'<img class="feed-cover" src="'+esc(cover)+'" alt="" loading="lazy">':'')+
-          '<div class="feed-pad">'+
-          '<div class="feed-body">'+waFormat(it.body)+'</div>'+
-          (it.url?'<div class="ext-btn" onclick="event.stopPropagation();window.__buka(\''+
-            esc(it.url).replace(/'/g,"\\'")+'\')">'+labelTautan(it)+'</div>':'')+
-          (rest.length?'<div class="feed-gal">'+rest.map(s=>'<img src="'+esc(s)+'" alt="" loading="lazy">').join('')+'</div>':'')+
-          (it.id?'<div class="fi-bagi"><button type="button" title="Bagikan kiriman ini" '+
-            'onclick="event.stopPropagation();window.__feedBagi(\''+esc(it.id)+'\',\''+
-            (kind==='an'?'analisa':'berita')+'\',this)"><svg class=ik aria-hidden=true><use href=#i-tautan></use></svg> Bagikan</button></div>':'')+
-          '</div></div></div>';
+      return '<div class="feed-item" data-kid="'+esc(it.id||'')+'">'+
+        kepalaBaca(it,label,kind==='an'?'analisa':'berita',!!it.url)+'</div>';
     };
     const kosong='Belum ada '+(kind==='an'?'analisa':'berita')+
       ' yang diposting.<br>Cek lagi nanti ya.';
@@ -3960,12 +4076,92 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
   }
 
   /* ---------- berita ---------- */
-  async function loadNewsUmum(force){
-    if(newsCache&&!force)return newsCache;
-    const d=await fetchJSON(NEWS_URL);
-    const semua=await bukaIsi(d,null);
-    newsCache={items:urutBaru(semua),semua:semua,updated:d.updated,next:tayangBerikut(semua)};
+  /* ---------- UNDUHAN HEMAT ----------
+     1. Berkas besar yang terkunci: tanya dulu versinya (beberapa ratus byte).
+        Kalau belum berubah, dipakai salinan yang sudah ada di perangkat.
+     2. Berita umum: diunduh sepotong demi sepotong dari yang terbaru.
+     Kalau server tidak mendukung, otomatis kembali mengunduh utuh. */
+  const versiBerkas=h=>String(h.get('etag')||h.get('last-modified')||'').replace(/^W\/|"/g,'');
+  const BERAT=()=>[NEWS_EX_URL,ANALISA_URL,REKAP_URL,REKAP_EX_URL,MATERI_URL,MATERI_EX_URL];
+  async function ambilTersimpan(url){
+    const h=await fetch(url+'?t='+Date.now(),{method:'HEAD',cache:'no-store'});
+    const v=h.ok?versiBerkas(h.headers):''; if(!v) return null;
+    const r=await fetch(url+'?v='+encodeURIComponent(v),{cache:'force-cache'});
+    return r.ok&&versiBerkas(r.headers)===v ? await r.json() : null;
+  }
+  const BR_AWAL=1400000, BR_LANJUT=1800000;
+  /* Mengambil kiriman yang sudah utuh dari potongan teks. */
+  function brUrai(st){
+    if(!st.mulai){
+      const m=/"items"\s*:\s*\[/.exec(st.teks); if(!m) return;
+      const u=/"updated"\s*:\s*"([^"]*)"/.exec(st.teks.slice(0,m.index)); st.updated=u?u[1]:'';
+      st.teks=st.teks.slice(m.index+m[0].length); st.mulai=true;
+    }
+    const t=st.teks, n=t.length; let i=0, aman=0;
+    for(;;){
+      while(i<n&&' \n\r\t,'.indexOf(t[i])>=0) i++;
+      if(i>=n) break;
+      if(t[i]!=='{'){ st.habis=true; break; }
+      let dalam=0, j=i, utuh=false;
+      while(j<n){
+        const c=t[j];
+        if(c==='"'){                       /* lompati isi teks, termasuk gambar yang panjang */
+          let k=j+1;
+          for(;;){ k=t.indexOf('"',k); if(k<0) break; let b=k-1; while(t[b]==='\\') b--; if((k-b)%2===1) break; k++; }
+          if(k<0){ j=n; break; } j=k+1; continue;
+        }
+        if(c==='{'||c==='[') dalam++;
+        else if(c==='}'||c===']'){ dalam--; if(!dalam){ j++; utuh=true; break; } }
+        j++;
+      }
+      if(!utuh) break;
+      st.isi.push(JSON.parse(t.slice(i,j))); i=j; aman=j;
+    }
+    st.teks=t.slice(aman);
+  }
+  async function brPotong(st,n){
+    const r=await fetch(NEWS_URL+'?t='+Date.now(),{cache:'no-store',headers:{Range:'bytes='+st.pos+'-'+(st.pos+n-1)}});
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    if(r.status!==206){                    /* server memberi berkas utuh */
+      const d=await r.json(); st.updated=d.updated; st.isi=await bukaIsiMentah(d,null); st.habis=true; return;
+    }
+    const total=+((r.headers.get('content-range')||'').split('/')[1]||0), v=versiBerkas(r.headers)+total;
+    if(!total||(st.versi&&st.versi!==v)) throw new Error('BERUBAH');
+    st.versi=v; const b=await r.arrayBuffer(); st.pos+=b.byteLength;
+    const tamat=st.pos>=total; st.teks+=st.baca.decode(b,{stream:!tamat}); brUrai(st);
+    if(tamat) st.habis=true;
+    if(!st.mulai) throw new Error('BENTUK');
+  }
+  async function brMuat(st,n){
+    try{ await brPotong(st,n); }
+    catch(e){                              /* berkas berganti di tengah jalan atau bentuknya lain */
+      const d=await fetchJSON(NEWS_URL); st.updated=d.updated; st.isi=await bukaIsiMentah(d,null); st.habis=true;
+    }
+    const semua=rapikanDaftar(st.isi.map(x=>Object.assign({},x)));
+    newsCache={items:urutBaru(semua),semua:semua,updated:st.updated,next:tayangBerikut(semua),sisa:!st.habis,st:st};
     return newsCache;
+  }
+  let brAntre=null;
+  /* Satu permintaan pada satu waktu. Yang pertama berangkat saat itu juga, tanpa mengantre. */
+  const brGiliran=f=>{ const p=brAntre?brAntre.catch(()=>{}).then(f):f(); brAntre=p;
+    const bersih=()=>{ if(brAntre===p) brAntre=null; }; p.then(bersih,bersih); return p; };
+  async function loadNewsUmum(force){
+    return brGiliran(async()=>newsCache&&!force ? newsCache :
+      brMuat({pos:0,teks:'',isi:[],baca:new TextDecoder('utf-8')},BR_AWAL));
+  }
+  /* semua=true: ambil seluruh sisanya sekaligus (dipakai saat mencari) */
+  function beritaLanjut(semua){
+    return brGiliran(async()=>{
+      const c=newsCache; if(!c) return brMuat({pos:0,teks:'',isi:[],baca:new TextDecoder('utf-8')},semua?1e9:BR_AWAL);
+      return c.sisa ? brMuat(c.st,semua?1e9:BR_LANJUT) : c;
+    });
+  }
+  const beritaMasihAda=elId=>elId==='news-list'&&newsKind==='umum'&&!!(newsCache&&newsCache.sisa);
+  async function muatBeritaLama(tombol,semua){
+    if(tombol){ tombol.disabled=true; tombol.textContent='Memuat...'; }
+    try{ await beritaLanjut(semua); }catch(e){}
+    if(newsKind!=='umum'||!newsCache) return;
+    daftarPenuh['news-list']=newsCache.items; gambarUlang('news-list'); pasangSaring('news-list');
   }
   async function loadNewsEks(force){
     if(newsExCache&&!force)return newsExCache;
@@ -4147,7 +4343,7 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
      Isinya ditulis di sini (bukan dari berkas luar) supaya tetap
      terbaca walau koneksi member sedang buruk.
      ============================================================ */
-  const HP_DATA=[["Mulai di Sini", "<svg class=ik aria-hidden=true><use href=#i-info></use></svg>", [["Saya baru pertama masuk, harus mulai dari mana?", "Tiga langkah saja:<ol><li>Buka tab <b>Profil</b>, isi namamu. Ini dipakai menandai catatan jurnalmu.</li><li>Masih di Profil, buat <b>akun trading</b> — isi nama akun, broker, mata uang, dan saldo awal. Saldo awal dipakai menghitung risiko.</li><li>Buka tab <b>Jurnal</b>, tekan <b>+ Trade Baru</b>, pilih mode <b>Cepat</b>.</li></ol>Selesai. Statistik langsung terisi sendiri."], ["Apa bedanya Umum, Private, dan Eksklusif?", "<b>Umum</b> bisa melihat Beranda, Berita, Kalender, Jurnal, Statistik, dan Kalkulator — gratis tanpa kode.<br><b>Private</b> menambah Rekap Live dan Materi.<br><b>Eksklusif</b> menambah Analisa, Berita Eksklusif, Rekap dan Materi Eksklusif, plus prioritas konsultasi."], ["Data saya disimpan di mana? Aman?", "Jurnal, akun, dan profilmu disimpan <b>di dalam browser HP atau laptopmu sendiri</b> — tidak dikirim ke server mana pun. Artinya tidak ada yang bisa melihatnya selain kamu.<br><br>Konsekuensinya: kalau kamu menghapus data browser atau ganti HP, catatanmu ikut hilang. Makanya <b>rutin tekan tombol Backup</b> di tab Jurnal."]]], ["Jurnal Trading", "<svg class=ik aria-hidden=true><use href=#i-jurnal></use></svg>", [["Cara mencatat trade paling cepat", "Tab <b>Jurnal</b> &rarr; <b>+ Trade Baru</b> &rarr; pilih <b>Cepat</b>. Isi market, arah, entry, stop loss, take profit, dan hasil. Tanggal, jam, dan akun diisi sistem otomatis."], ["Cara menempel banyak trade sekaligus", "Tab <b>Jurnal</b> &rarr; <b>+ Trade Baru</b> &rarr; <b>Tempel</b>. Tulis <b>satu trade satu baris</b> dengan format:<br><code>MARKET | ARAH | ENTRY | SL | TP | HASIL</code><br>Contoh:<br><code>XAUUSD | buy | 4450 | 4440 | 4470 | win</code><br><br>Arah boleh <code>buy</code>/<code>sell</code> atau <code>beli</code>/<code>jual</code>. Hasil boleh <code>win</code>/<code>loss</code>/<code>be</code>. Koma dianggap titik desimal, jadi <code>1,0850</code> juga diterima.<br><br>Tekan <b>Periksa Dulu</b> untuk melihat mana yang sudah benar sebelum disimpan."], ["Apa itu Risk % dan kenapa wajib diisi?", "Risk % adalah berapa persen saldo yang kamu pertaruhkan di satu trade. Contoh: saldo $1.000 dengan risk 1% berarti kamu siap rugi $10 kalau kena stop loss.<br><br>Ini <b>wajib</b> karena seluruh perhitungan untung-rugi di tab Statistik memakai angka ini. Kalau kosong, statistikmu jadi nol."], ["Kenapa Net P/L saya beda dengan saldo di broker?", "Angka di sini adalah <b>hasil teoretis</b> berdasarkan jarak stop loss dan take profit — bukan harga eksekusi asli dari broker.<br><br>Perbedaan wajar muncul karena spread, komisi, swap, dan slippage. Untuk mencocokkan saldo asli, tetap pakai laporan dari brokermu."], ["Cara mengamankan catatan jurnal", "Tab <b>Jurnal</b> &rarr; tombol <b>Backup</b>. Sebuah berkas akan terunduh — simpan di Google Drive atau kirim ke chat WhatsApp dirimu sendiri.<br><br>Untuk mengembalikannya di HP baru: tekan <b>Restore</b>, pilih berkas itu.<br><br>Biasakan backup <b>seminggu sekali</b>."]]], ["Kode Akses & Keanggotaan", "<svg class=ik aria-hidden=true><use href=#i-anak></use></svg>", [["Di mana memasukkan kode akses?", "Tab <b>Profil</b> &rarr; tombol <b>Masukkan Kode</b>. Setelah kodenya benar, tab yang terkunci langsung terbuka."], ["Kode saya ditolak, padahal sudah benar", "Coba periksa:<ul><li>Huruf besar-kecil dan tanda hubung sudah persis sama</li><li>Tidak ada spasi ikut tersalin di depan atau belakang</li><li>Masa aktif keanggotaanmu belum habis</li></ul>Kalau tetap ditolak, hubungi admin lewat Tanya admin di Beranda."], ["Saya sudah bayar tapi tab masih terkunci", "Kode dikirim admin secara manual setelah pembayaran dicek. Kalau sudah lewat beberapa jam dan belum ada kabar, chat admin dan sertakan bukti transfernya."], ["Kenapa saya diminta memasukkan kode lagi?", "Biasanya karena data browser terhapus, memakai mode penyamaran, atau berpindah perangkat. Kodenya masih berlaku — tinggal masukkan lagi di tab Profil."]]], ["Market & Chart", "<svg class=ik aria-hidden=true><use href=#i-grafik></use></svg>", [["Cara membuka chart sebuah pair", "Di <b>Beranda</b>, ketik nama pair di kotak <b>Cari Pair</b> — bisa pakai kode (<code>gbpjpy</code>) atau nama Indonesia (<code>emas</code>, <code>minyak</code>). Pencet hasilnya, harganya langsung muncul, lalu tekan <b>Buka Chart</b> untuk melihat chart layar penuh beserta alat analisanya.<br><br>Harga beberapa pair utama juga berjalan otomatis di pita <b>Harga Berjalan</b> paling atas."], ["Pair yang saya cari tidak ada di daftar", "Ketik saja simbolnya, nanti muncul tombol <b>Coba buka</b>. Sebagian besar simbol TradingView bisa dibuka lewat jalur itu."], ["Bisakah analisa di chart saya simpan?", "Coretan di chart ini <b>tidak bisa disimpan</b>, karena chart-nya tidak terhubung ke akun TradingView-mu. Begitu ditutup, coretannya hilang.<br><br>Tapi ada <b>ikon kamera</b> di pojok chart — pakai itu untuk menyimpan analisamu sebagai gambar. Untuk analisa yang tersimpan permanen, pakai TradingView atau MT5 milikmu sendiri."], ["Harganya tidak muncul / kosong", "Hampir selalu masalah koneksi. Coba muat ulang halaman. Kalau memakai penghemat data atau pemblokir iklan, coba matikan dulu untuk situs ini."]]], ["Konsultasi 1-on-1", "<svg class=ik aria-hidden=true><use href=#i-chat></use></svg>", [["Siapa yang bisa ikut konsultasi?", "Konsultasi 1-on-1 adalah benefit paket <b>Lifetime</b> dan <b>Eksklusif</b>.<br><br><b>Lifetime</b> mengajukan slot dari jadwal yang tersedia. <b>Eksklusif</b> mendapat prioritas, plus bisa mengajukan waktu sendiri di luar jadwal."], ["Cara mengajukan sesi", "Tab <b>Konsultasi</b> &rarr; pilih slot berstatus <b>Kosong</b> &rarr; tekan <b>Ajukan Slot Ini</b>. WhatsApp terbuka dengan pesan yang sudah terisi — tinggal kirim, lalu tunggu konfirmasi admin."], ["Kenapa ajuan saya ditolak karena waktu?", "Pengajuan ditutup <b>1 jam sebelum sesi dimulai</b>, supaya mentor sempat menyiapkan bahan dan meninjau jurnalmu. Silakan pilih jadwal lain."], ["Status slot belum berubah padahal admin sudah membalas", "Jadwal diperbarui admin secara manual, biasanya 15&ndash;30 menit. <b>Konfirmasi dari admin lebih berlaku</b> daripada tampilan di halaman ini."], ["Slot saya keduluan orang lain", "Bisa terjadi kalau dua orang mengajukan berbarengan. Admin akan menawarkan jadwal terdekat yang masih kosong."]]], ["Statistik & Kalkulator", "<svg class=ik aria-hidden=true><use href=#i-batang></use></svg>", [["Cara membaca tab Statistik", "<b>Win Rate</b> — persentase trade yang untung.<br><b>Profit Factor</b> — total untung dibagi total rugi; di atas 1 berarti secara keseluruhan kamu untung.<br><b>Drawdown</b> — penurunan terdalam dari puncak saldo.<br><b>Equity Curve</b> — grafik naik-turun saldomu dari waktu ke waktu."], ["Statistik saya kosong padahal sudah ada trade", "Paling sering karena <b>Risk %</b> belum terisi di trade-trade itu. Buka trade-nya, isi Risk %, lalu statistik langsung terhitung."], ["Cara pakai Kalkulator", "Tab <b>Kalkulator</b> punya empat alat: nilai pip, ukuran lot dari risiko, hitung untung-rugi, dan rasio risk-reward. Pilih instrumennya dulu di bagian atas, karena tiap instrumen beda ukuran kontraknya."], ["Ukuran lot dari kalkulator beda dengan broker saya", "Ukuran kontrak tiap broker bisa berbeda. Cek spesifikasi kontrak di brokermu, lalu sesuaikan kolom <b>Contract Size</b> di kalkulator."]]], ["Tampilan & Lainnya", "<svg class=ik aria-hidden=true><use href=#i-alat></use></svg>", [["Cara mengubah mode gelap atau terang", "Tekan ikon matahari/bulan di pojok kanan atas halaman. Pilihanmu tersimpan di perangkat ini."], ["Kartu sapaan di Beranda bisa disembunyikan?", "Bisa. Tekan tanda <b><svg class=ik aria-hidden=true><use href=#i-silang></use></svg></b> di pojok kanan atas kartu sapaan. Dia akan muncul lagi saat kamu membuka website berikutnya."], ["Tombol Tanya AI tidak berfungsi", "AI Agent sedang dalam perbaikan. Sementara ini pertanyaanmu dijawab langsung oleh Admin Yudhis lewat WhatsApp — tombolnya sudah otomatis mengarah ke sana."], ["Halaman terasa lambat dibuka", "Coba muat ulang halaman. Kalau tab Berita yang terasa berat, itu karena berkas gambarnya besar — tim sedang mengerjakan perbaikannya."], ["Saya menemukan masalah lain", "Chat admin lewat menu <b>Konsultasi</b> di Beranda. Sertakan tangkapan layar dan sebutkan tab mana yang bermasalah — itu sangat membantu mempercepat perbaikan."]]]];
+  const HP_DATA=[["Mulai di Sini", "<svg class=ik aria-hidden=true><use href=#i-info></use></svg>", [["Saya baru pertama masuk, harus mulai dari mana?", "Tiga langkah saja:<ol><li>Buka tab <b>Profil</b>, isi namamu. Ini dipakai menandai catatan jurnalmu.</li><li>Masih di Profil, buat <b>akun trading</b> — isi nama akun, broker, mata uang, dan saldo awal. Saldo awal dipakai menghitung risiko.</li><li>Buka tab <b>Jurnal</b>, tekan <b>+ Trade Baru</b>, pilih mode <b>Cepat</b>.</li></ol>Selesai. Statistik langsung terisi sendiri."], ["Apa bedanya Umum, Private, dan Eksklusif?", "<b>Umum</b> bisa melihat Beranda, Berita, Kalender, Jurnal, Statistik, dan Kalkulator — gratis tanpa kode.<br><b>Private</b> menambah Rekap Live dan Materi.<br><b>Eksklusif</b> menambah Analisa, Berita Eksklusif, Rekap dan Materi Eksklusif, plus prioritas konsultasi."], ["Data saya disimpan di mana? Aman?", "Jurnal, akun, dan profilmu disimpan <b>di dalam browser HP atau laptopmu sendiri</b> — tidak dikirim ke server mana pun. Artinya tidak ada yang bisa melihatnya selain kamu.<br><br>Konsekuensinya: kalau kamu menghapus data browser atau ganti HP, catatanmu ikut hilang. Makanya <b>rutin tekan tombol Backup</b> di tab Jurnal."]]], ["Jurnal Trading", "<svg class=ik aria-hidden=true><use href=#i-jurnal></use></svg>", [["Cara mencatat trade paling cepat", "Tab <b>Jurnal</b> &rarr; <b>+ Trade Baru</b> &rarr; pilih <b>Cepat</b>. Isi market, arah, entry, stop loss, take profit, dan hasil. Tanggal, jam, dan akun diisi sistem otomatis."], ["Cara menempel banyak trade sekaligus", "Tab <b>Jurnal</b> &rarr; <b>+ Trade Baru</b> &rarr; <b>Tempel</b>. Tulis <b>satu trade satu baris</b> dengan format:<br><code>MARKET | ARAH | ENTRY | SL | TP | HASIL</code><br>Contoh:<br><code>XAUUSD | buy | 4450 | 4440 | 4470 | win</code><br><br>Arah boleh <code>buy</code>/<code>sell</code> atau <code>beli</code>/<code>jual</code>. Hasil boleh <code>win</code>/<code>loss</code>/<code>be</code>. Koma dianggap titik desimal, jadi <code>1,0850</code> juga diterima.<br><br>Tekan <b>Periksa Dulu</b> untuk melihat mana yang sudah benar sebelum disimpan."], ["Apa itu Risk % dan kenapa wajib diisi?", "Risk % adalah berapa persen saldo yang kamu pertaruhkan di satu trade. Contoh: saldo $1.000 dengan risk 1% berarti kamu siap rugi $10 kalau kena stop loss.<br><br>Ini <b>wajib</b> karena seluruh perhitungan untung-rugi di tab Statistik memakai angka ini. Kalau kosong, statistikmu jadi nol."], ["Kenapa Net P/L saya beda dengan saldo di broker?", "Angka di sini adalah <b>hasil teoretis</b> berdasarkan jarak stop loss dan take profit — bukan harga eksekusi asli dari broker.<br><br>Perbedaan wajar muncul karena spread, komisi, swap, dan slippage. Untuk mencocokkan saldo asli, tetap pakai laporan dari brokermu."], ["Cara mengamankan catatan jurnal", "Tab <b>Jurnal</b> &rarr; tombol <b>Backup</b>. Sebuah berkas akan terunduh — simpan di Google Drive atau kirim ke chat WhatsApp dirimu sendiri.<br><br>Untuk mengembalikannya di HP baru: tekan <b>Restore</b>, pilih berkas itu.<br><br>Biasakan backup <b>seminggu sekali</b>."]]], ["Kode Akses & Keanggotaan", "<svg class=ik aria-hidden=true><use href=#i-anak></use></svg>", [["Di mana memasukkan kode akses?", "Tab <b>Profil</b> &rarr; tombol <b>Masukkan Kode</b>. Setelah kodenya benar, tab yang terkunci langsung terbuka."], ["Kode saya ditolak, padahal sudah benar", "Coba periksa:<ul><li>Huruf besar-kecil dan tanda hubung sudah persis sama</li><li>Tidak ada spasi ikut tersalin di depan atau belakang</li><li>Masa aktif keanggotaanmu belum habis</li></ul>Kalau tetap ditolak, hubungi admin lewat Tanya admin di halaman Informasi."], ["Saya sudah bayar tapi tab masih terkunci", "Kode dikirim admin secara manual setelah pembayaran dicek. Kalau sudah lewat beberapa jam dan belum ada kabar, chat admin dan sertakan bukti transfernya."], ["Kenapa saya diminta memasukkan kode lagi?", "Biasanya karena data browser terhapus, memakai mode penyamaran, atau berpindah perangkat. Kodenya masih berlaku — tinggal masukkan lagi di tab Profil."]]], ["Market & Chart", "<svg class=ik aria-hidden=true><use href=#i-grafik></use></svg>", [["Cara membuka chart sebuah pair", "Di <b>Beranda</b>, ketik nama pair di kotak <b>Cari Pair</b> — bisa pakai kode (<code>gbpjpy</code>) atau nama Indonesia (<code>emas</code>, <code>minyak</code>). Pencet hasilnya, harganya langsung muncul, lalu tekan <b>Buka Chart</b> untuk melihat chart layar penuh beserta alat analisanya.<br><br>Harga beberapa pair utama juga berjalan otomatis di pita <b>Harga Berjalan</b> paling atas."], ["Pair yang saya cari tidak ada di daftar", "Ketik saja simbolnya, nanti muncul tombol <b>Coba buka</b>. Sebagian besar simbol TradingView bisa dibuka lewat jalur itu."], ["Bisakah analisa di chart saya simpan?", "Coretan di chart ini <b>tidak bisa disimpan</b>, karena chart-nya tidak terhubung ke akun TradingView-mu. Begitu ditutup, coretannya hilang.<br><br>Tapi ada <b>ikon kamera</b> di pojok chart — pakai itu untuk menyimpan analisamu sebagai gambar. Untuk analisa yang tersimpan permanen, pakai TradingView atau MT5 milikmu sendiri."], ["Harganya tidak muncul / kosong", "Hampir selalu masalah koneksi. Coba muat ulang halaman. Kalau memakai penghemat data atau pemblokir iklan, coba matikan dulu untuk situs ini."]]], ["Konsultasi 1-on-1", "<svg class=ik aria-hidden=true><use href=#i-chat></use></svg>", [["Siapa yang bisa ikut konsultasi?", "Konsultasi 1-on-1 adalah benefit paket <b>Lifetime</b> dan <b>Eksklusif</b>.<br><br><b>Lifetime</b> mengajukan slot dari jadwal yang tersedia. <b>Eksklusif</b> mendapat prioritas, plus bisa mengajukan waktu sendiri di luar jadwal."], ["Cara mengajukan sesi", "Tab <b>Konsultasi</b> &rarr; pilih slot berstatus <b>Kosong</b> &rarr; tekan <b>Ajukan Slot Ini</b>. WhatsApp terbuka dengan pesan yang sudah terisi — tinggal kirim, lalu tunggu konfirmasi admin."], ["Kenapa ajuan saya ditolak karena waktu?", "Pengajuan ditutup <b>1 jam sebelum sesi dimulai</b>, supaya mentor sempat menyiapkan bahan dan meninjau jurnalmu. Silakan pilih jadwal lain."], ["Status slot belum berubah padahal admin sudah membalas", "Jadwal diperbarui admin secara manual, biasanya 15&ndash;30 menit. <b>Konfirmasi dari admin lebih berlaku</b> daripada tampilan di halaman ini."], ["Slot saya keduluan orang lain", "Bisa terjadi kalau dua orang mengajukan berbarengan. Admin akan menawarkan jadwal terdekat yang masih kosong."]]], ["Statistik & Kalkulator", "<svg class=ik aria-hidden=true><use href=#i-batang></use></svg>", [["Cara membaca tab Statistik", "<b>Win Rate</b> — persentase trade yang untung.<br><b>Profit Factor</b> — total untung dibagi total rugi; di atas 1 berarti secara keseluruhan kamu untung.<br><b>Drawdown</b> — penurunan terdalam dari puncak saldo.<br><b>Equity Curve</b> — grafik naik-turun saldomu dari waktu ke waktu."], ["Statistik saya kosong padahal sudah ada trade", "Paling sering karena <b>Risk %</b> belum terisi di trade-trade itu. Buka trade-nya, isi Risk %, lalu statistik langsung terhitung."], ["Cara pakai Kalkulator", "Tab <b>Kalkulator</b> punya empat alat: nilai pip, ukuran lot dari risiko, hitung untung-rugi, dan rasio risk-reward. Pilih instrumennya dulu di bagian atas, karena tiap instrumen beda ukuran kontraknya."], ["Ukuran lot dari kalkulator beda dengan broker saya", "Ukuran kontrak tiap broker bisa berbeda. Cek spesifikasi kontrak di brokermu, lalu sesuaikan kolom <b>Contract Size</b> di kalkulator."]]], ["Tampilan & Lainnya", "<svg class=ik aria-hidden=true><use href=#i-alat></use></svg>", [["Cara mengubah mode gelap atau terang", "Tekan ikon matahari/bulan di pojok kanan atas halaman. Pilihanmu tersimpan di perangkat ini."], ["Tombol Tanya AI tidak berfungsi", "AI Agent sedang dalam perbaikan. Sementara ini pertanyaanmu dijawab langsung oleh Admin Yudhis lewat WhatsApp — tombolnya sudah otomatis mengarah ke sana."], ["Halaman terasa lambat dibuka", "Coba muat ulang halaman. Kalau tab Berita yang terasa berat, itu karena berkas gambarnya besar — tim sedang mengerjakan perbaikannya."], ["Saya menemukan masalah lain", "Chat admin lewat <b>Tanya admin</b> di halaman Informasi. Sertakan tangkapan layar dan sebutkan tab mana yang bermasalah — itu sangat membantu mempercepat perbaikan."]]]];
   let hpKategori='';
 
   function hpTandai(teks,q){
@@ -4188,7 +4384,7 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
     $('hp-isi').innerHTML = total
       ? (q ? hpTandai(out,q) : out)
       : '<div class="hp-kosong"><b>Belum ketemu jawabannya?</b><br>'+
-        'Coba kata kunci lain, atau chat admin lewat Tanya admin di Beranda.</div>';
+        'Coba kata kunci lain, atau chat admin lewat Tanya admin di halaman Informasi.</div>';
   }
   window.__hpBuka=(b)=>{ b.parentNode.classList.toggle('buka'); };
   function hpChips(){
@@ -4225,6 +4421,10 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
       .split(',').map(x=>x.trim()).filter(Boolean);
     $('info-isi').innerHTML=
       '<div class="inf-grup">'+
+        '<p class="inf-lbl">Butuh bantuan</p>'+
+        infBaris('wa',IK_WA,'Tanya admin','Dijawab tim FNC lewat WhatsApp','window.__tanyaAdmin()')+
+      '</div>'+
+      '<div class="inf-grup">'+
         '<p class="inf-lbl">Sosial Media FNC Academy</p>'+
         infBaris('ig',IK_IG,'Instagram FNC Academy','@tradewithfnc',bukaLuarAksi('ig_fnc'))+
         infBaris('tt',IK_TT,'TikTok FNC Academy','@fncacademy',bukaLuarAksi('tt_fnc'))+
@@ -4244,7 +4444,7 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
           '<h4>Business Inquiry</h4>'+
           '<p>Untuk urusan kerja sama dan peliputan, hubungi langsung. '+
           'Pertanyaan seputar kelas dan membership lebih cepat lewat '+
-          '<b>Tanya admin</b> di Beranda.</p>'+
+          '<b>Tanya admin</b> di atas.</p>'+
           '<div class="inf-jenis">'+jenisCP.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>'+
           '<button class="btn" type="button" style="width:100%;" '+
             'onclick="window.__cpBisnis()">'+IKON_WA_KECIL+' Contact Now</button>'+
@@ -4376,7 +4576,7 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
     if(ksSeg==='saya')return '<div class="feed-empty">Belum ada slot yang kamu ajukan.<br>'+
       'Pilih jadwal di tab Tersedia.</div>';
     if(ksSeg==='ada')return '<div class="feed-empty">Semua slot sudah terisi untuk saat ini.<br>'+
-      'Cek lagi nanti, atau tanya admin lewat Beranda.</div>';
+      'Cek lagi nanti, atau tanya admin di halaman Informasi.</div>';
     return '<div class="feed-empty">Jadwal konsultasi belum dibuka.<br>Cek lagi nanti ya.</div>';
   }
   function ksGambar(items){
@@ -4429,7 +4629,7 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
     }catch(e){
       if(prosesUsang('ks-list',n))return;
       $('ks-list').innerHTML='<div class="feed-empty">Jadwal konsultasi belum dibuka.<br>'+
-        'Cek lagi nanti, atau tanya admin lewat Beranda.</div>';
+        'Cek lagi nanti, atau tanya admin di halaman Informasi.</div>';
     }
   }
   let ksInfoTampil=false;
@@ -4737,7 +4937,7 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
       '<div class="ch-nb">'+
         (d.nb ? waFormat(d.nb)
               : 'Syarat dan cara ikutnya masih disusun. Mau dapat kabar duluan '+
-                'saat dibuka? Gabung grup publik lewat bagian Komunitas di Beranda.')+
+                'saat dibuka? Gabung grup publik di halaman Informasi.')+
       '</div>'+
       '<div class="welcome-actions" style="margin-top:15px;">'+
         '<button class="btn" type="button" onclick="window.__konsul(\'a3\')">'+
@@ -4869,7 +5069,7 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
         'Tanya Admin Soal Kelasnya</button>'+
       '</div>'+
       '<p class="soon-nb">Mau dapat kabar duluan saat dibuka? '+
-      'Gabung grup publik lewat tombol di Beranda.</p>';
+      'Gabung grup publik di halaman Informasi.</p>';
   }
 
   async function loadProduk(force){
@@ -4907,7 +5107,7 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
       if(prosesUsang('kls-list',n))return;
       soonBerhenti();
       $('kls-list').innerHTML='<div class="feed-empty">Belum ada kelas yang dibuka.<br>'+
-        'Cek lagi nanti, atau tanya admin lewat Beranda.</div>';
+        'Cek lagi nanti, atau tanya admin di halaman Informasi.</div>';
     }
   }
   function gambarKelas(items){
@@ -4995,7 +5195,8 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
     m=h.match(/^#(berita|analisa|rekap)=(.+)$/);
     if(m){
       const jenis=m[1], id=decodeURIComponent(m[2]);
-      go(jenis==='analisa'?'analisa': jenis==='rekap'?'rekap':'news');
+      if(jenis!=='rekap'){ bukaBaca(jenis,id,{tautan:true}); return true; }
+      go('rekap');
       buruKiriman(jenis,id);
       return true;
     }
@@ -5219,13 +5420,13 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
     const f=document.createElement('iframe');
     f.dataset.tema=tema; f.className='kal-tv'; f.title='Kalender ekonomi dari TradingView';
     f.src='https://s.tradingview.com/embed-widget/events/?locale=id#'+encodeURIComponent(JSON.stringify({
-      colorTheme:tema,isTransparent:false,locale:'id',importanceFilter:dampak,
+      colorTheme:tema,isTransparent:true,locale:'id',importanceFilter:dampak,
       countryFilter:'us,eu,gb,jp,cn,id,au,ca,nz,ch',width:'100%',height:'100%'}));
     kotak.innerHTML=''; kotak.appendChild(f);
   }
   function segarkanKalTV(){
     if(!KALENDER_OTOMATIS) return;
-    ['kal-tv','rilis-tv'].forEach(id=>{ const k=$(id); if(k&&k.querySelector('iframe')) bingkaiKalTV(k,id==='kal-tv'?'0,1':'1'); });
+    const k=$('kal-tv'); if(k&&k.querySelector('iframe')) bingkaiKalTV(k,'0,1');
   }
   const KAL_URL='kalender.json';
   let kalCache=null;
@@ -5559,23 +5760,68 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
     if(s.indexOf('slide')>=0||s.indexOf('ppt')>=0)return 'slide';
     return 'video';
   }
+  /* ---------- PROGRES BELAJAR (tersimpan di perangkat member) ---------- */
+  const K_MAJU='fncjt_materi_maju';
+  let maju={selesai:{},buka:{}};
+  const majuRapi=d=>({selesai:Object.assign({},d&&d.selesai),buka:Object.assign({},d&&d.buka)});
+  /* Urutan belajar: modul bernomor dari kecil ke besar, lalu sisanya sesuai susunan admin. */
+  function urutBelajar(a){
+    const kunci=t=>{ let m=/^\s*(?:materi|exclusive|eksklusif|modul)\s*0*(\d+)\b/i.exec(t||''); if(m) return +m[1];
+      m=/^\s*request\s*0*(\d+)\b/i.exec(t||''); return m ? 1000+ +m[1] : 1e6; };
+    return (a||[]).map((x,i)=>[kunci(x.title),i,x]).sort((p,q)=>p[0]-q[0]||p[1]-q[1]).map(x=>x[2]);
+  }
+  /* Lanjutan = yang terakhir dibuka dan belum selesai; kalau tidak ada, modul pertama yang belum selesai. */
+  function majuLanjut(a){
+    const belum=a.filter(x=>!maju.selesai[x.id]);
+    const buka=belum.filter(x=>maju.buka[x.id]).sort((p,q)=>maju.buka[q.id]-maju.buka[p.id]);
+    return buka[0]||belum[0]||null;
+  }
+  function gambarMaju(){
+    const el=$('maju-slot'); if(!el) return;
+    const a=daftarPenuh['mt-list']||[];
+    if(!a.length||modeTerkunci['mt-list']){ el.innerHTML=''; return; }
+    const s=a.filter(x=>maju.selesai[x.id]).length, l=majuLanjut(a), mulai=!s&&!a.some(x=>maju.buka[x.id]);
+    el.innerHTML='<div class="maju"><div class="maju-atas"><span>Progres belajarmu</span><b>'+s+' dari '+a.length+' materi</b></div>'+
+      '<div class="maju-bar" role="progressbar" aria-label="Progres belajar" aria-valuemin="0" aria-valuemax="'+a.length+'" aria-valuenow="'+s+'"><i style="width:'+(s/a.length*100)+'%"></i></div>'+
+      (l?'<div class="maju-bawah"><p>'+(mulai?'Mulai dari: ':'Lanjutkan: ')+esc(l.title)+'</p><button type="button" class="btn" onclick="window.__majuLanjut()">'+(mulai?'Mulai belajar':'Lanjut belajar')+'</button></div>'
+        :'<p>Semua materi di bagian ini sudah kamu selesaikan.</p>')+'</div>';
+  }
+  function majuStatus(it){ return maju.selesai[it.id]?['s','Selesai']:maju.buka[it.id]?['t','Sudah dibuka']:['','Belum dibuka']; }
+  /* Hanya baris yang berubah yang diperbarui, supaya kartu yang terbuka tidak menutup sendiri. */
+  function majuSegarkan(id){
+    const it=(daftarPenuh['mt-list']||[]).filter(x=>x.id===id)[0]; if(!it){ gambarMaju(); return; }
+    const k=document.querySelector('#mt-list [data-kid="'+CSS.escape(id)+'"]');
+    if(k){ const s=majuStatus(it), ok=s[0]==='s';
+      const b=k.querySelector('.mj-bulat'); b.className='mj-bulat '+s[0]; b.setAttribute('aria-pressed',ok); b.innerHTML=ok?ikon('cek'):'';
+      const t=k.querySelector('.mj-ket'); t.className='mj-ket '+s[0]; t.textContent=s[1];
+      const c=k.querySelector('.mj-selesai'); if(c) c.innerHTML=ok?'Batalkan tanda selesai':ikon('cek')+' Tandai selesai'; }
+    gambarMaju();
+  }
+  const majuSimpan=()=>{ store.set(K_MAJU,maju); };
+  window.__majuTandai=id=>{ if(maju.selesai[id]) delete maju.selesai[id]; else maju.selesai[id]=Date.now(); majuSimpan(); majuSegarkan(id); };
+  window.__majuBuka=id=>{ const it=(daftarPenuh['mt-list']||[]).filter(x=>x.id===id)[0]; if(!it) return;
+    maju.buka[id]=Date.now(); majuSimpan(); majuSegarkan(id); window.__buka(it.url); };
+  window.__majuLanjut=()=>{
+    const l=majuLanjut(daftarPenuh['mt-list']||[]); if(!l) return;
+    if(kataCari['mt-list']||saringAktif['mt-list']){ window.__resetSaring('mt-list'); gambarUlang('mt-list'); pasangSaring('mt-list'); }
+    document.querySelectorAll('#mt-list .buka').forEach(x=>x.classList.remove('buka'));
+    const k=document.querySelector('#mt-list [data-kid="'+CSS.escape(l.id)+'"]');
+    if(k){ k.classList.add('buka'); try{ k.scrollIntoView({block:'start'}); }catch(e){} }
+    if(l.url) window.__majuBuka(l.id);
+  };
   function kartuMateri(it,i){
     const wm = it.__eks && profil ? '<div class="wm-tag">'+esc(profil.id)+'</div>' : '';
-    const j=it.jenis||'Video';
-    const isVid=kelasJenis(j)==='video';
-    const label='<span class="mat-kind '+kelasJenis(j)+'">'+esc(j)+'</span>'+
-                (it.__eks?'<span class="feed-tag">Eksklusif</span>':'')+
-                (isVid&&it.dur?'<span class="feed-tag">'+esc(it.dur)+'</span>':'');
-    const buka = (i===0 && !(kataCari['mt-list']||'')) ? ' buka' : '';
-    /* Materi tidak menampilkan jam — modul belajar tidak terikat waktu. */
-    return '<div class="feed-item'+buka+'" data-kid="'+esc(it.id||'')+'">'+wm+
-      kepalaKartu(it,label,isVid&&!!it.url,true)+
+    const j=it.jenis||'Video', isVid=kelasJenis(j)==='video', s=majuStatus(it), ok=s[0]==='s';
+    const id=String(it.id||'').replace(/[^\w-]/g,''), buka='window.__majuBuka(\''+id+'\')';
+    return '<div class="feed-item mj" data-kid="'+esc(it.id||'')+'">'+wm+
+      '<div class="mj-baris"><button type="button" class="mj-bulat '+s[0]+'" aria-pressed="'+ok+'" aria-label="Tandai selesai: '+esc(it.title)+'" onclick="window.__majuTandai(\''+id+'\')">'+(ok?ikon('cek'):'')+'</button>'+
+      '<div class="fi-head"><div class="fi-info"><h4>'+esc(it.title||'Materi')+'</h4><div class="mj-info"><span class="mj-ket '+s[0]+'">'+s[1]+'</span><span>'+esc(j)+(isVid&&it.dur?', '+esc(it.dur):'')+'</span></div></div>'+
+      '<span class="fi-chev">&#9660;</span></div></div>'+
       '<div class="fi-isi"><div class="feed-pad">'+
-        (isVid&&it.url?blokVideo(it):
-          (it.thumb?'<img class="feed-cover" src="'+esc(it.thumb)+'" alt="" loading="lazy">':''))+
-        (it.body?'<div class="feed-body" style="margin-top:10px;">'+waFormat(it.body)+'</div>':'')+
-        (it.url?'<div class="ext-btn" onclick="window.__buka(\''+esc(it.url).replace(/'/g,"\\'")+'\')">'+
-          '<svg class=ik aria-hidden=true><use href=#i-unduh></use></svg> Buka materi</div>':'')+
+        (it.thumb?'<button type="button" class="vid-wrap mj-foto" aria-label="Buka materi" onclick="'+buka+'"><img src="'+esc(it.thumb)+'" alt="" loading="lazy">'+(isVid?'<span class="vid-play"></span>':'')+'</button>':'')+
+        (it.body?isiBaca(it.body):'')+
+        '<div class="mj-aksi">'+(it.url?'<button type="button" class="btn" onclick="'+buka+'">Buka materi</button>':'')+
+        '<button type="button" class="btn ghost mj-selesai" onclick="window.__majuTandai(\''+id+'\')">'+(ok?'Batalkan tanda selesai':ikon('cek')+' Tandai selesai')+'</button></div>'+
       '</div></div></div>';
   }
   async function loadMateri(force){
@@ -5584,19 +5830,19 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
       if(materiExCache&&!force)return materiExCache;
       const d=await fetchJSON(MATERI_EX_URL);
       const semua=(await bukaIsi(d,await ambilKode())).map(x=>Object.assign({},x,{__eks:true}));
-      materiExCache={items:urutBaru(semua),updated:d.updated,next:tayangBerikut(semua)};
+      materiExCache={items:urutBelajar(urutBaru(semua)),updated:d.updated,next:tayangBerikut(semua)};
       return materiExCache;
     }
     if(materiCache&&!force)return materiCache;
     const d=await fetchJSON(MATERI_URL);
     const semua=await bukaIsi(d,await ambilKodeAkses());
-    materiCache={items:urutBaru(semua),updated:d.updated,next:tayangBerikut(semua)};
+    materiCache={items:urutBelajar(urutBaru(semua)),updated:d.updated,next:tayangBerikut(semua)};
     return materiCache;
   }
   async function showMateri(force){
     const eks = mtKind==='eks';
     const n = mulaiProses('mt-list');
-    $('mt-list').innerHTML=skeletonFeed(2);
+    $('mt-list').innerHTML=skeletonFeed(2); $('maju-slot').innerHTML='';
     if(!eks && tier==='umum'){
       $('mt-stamp').textContent='';
       try{ const d=await ambilTeaser(MATERI_URL);
@@ -5623,7 +5869,7 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
         kosong:'Belum ada materi yang diposting.<br>Cek lagi nanti ya.'};
       gambarDaftar('mt-list',c.items,kartuMateri,
         'Belum ada materi yang diposting.<br>Cek lagi nanti ya.');
-      pasangSaring('mt-list');
+      pasangSaring('mt-list'); modeTerkunci['mt-list']=false; gambarMaju();
       $('mt-stamp').textContent=c.updated?'Diperbarui '+tanggalID(c.updated):'';
     }catch(e){
       /* Berkas ini gagal dibuka — biasanya karena admin belum meng-upload
@@ -5901,7 +6147,7 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
     setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
   $('backup-btn').onclick=()=>{
-    const payload={app:'FNC Academy Member Area',version:1,exportedAt:new Date().toISOString(),accounts,trades,settings};
+    const payload={app:'FNC Academy Member Area',version:1,exportedAt:new Date().toISOString(),accounts,trades,settings,materi:maju};
     download(`backup-jurnal-fnc-${new Date().toISOString().slice(0,10)}.json`,JSON.stringify(payload,null,2),'application/json');
   };
   $('restore-btn').onclick=()=>$('restore-file').click();
@@ -5914,6 +6160,7 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
         if(!Array.isArray(d.accounts)||!Array.isArray(d.trades)) throw new Error('format');
         if(!confirm(`Restore ${d.accounts.length} akun & ${d.trades.length} trade? Data saat ini akan diganti.`))return;
         accounts=d.accounts; trades=d.trades; settings=d.settings||settings;
+        if(d.materi){ maju=majuRapi(d.materi); majuSimpan(); }
         await persist(); renderAll(); alert('Restore berhasil.');
       }catch(err){alert('File backup tidak valid.');}
       e.target.value='';
@@ -6168,7 +6415,10 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
     void el.offsetWidth;
     el.classList.add('anim-in');
   }
-  function go(view){
+  function go(view,diam){
+    /* Meninggalkan halaman baca: alamat dan judul tab dikembalikan. */
+    if(view!=='baca'&&halKini()==='baca'){ baca.n++; document.title=baca.judul;
+      try{ if(location.hash) history.replaceState(null,'',location.pathname+location.search); }catch(e){} }
     if(view==='kelas' && !KELAS_AKTIF)view='beranda';
     /* Tab boleh dibuka semua. Pengamannya bukan di sini, melainkan pada
        berkasnya: isi Rekap, Materi, Analisa, dan Berita Eksklusif
@@ -6181,11 +6431,12 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
         : 'Statistik dihitung dari jurnal — buat profil dulu ya.');
       return;
     }
-    document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.view===view));
+    document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.view===(view==='baca'?bacaHal():view)));
     tandaiMenu(view);
     document.querySelectorAll('.view').forEach(v=>{v.classList.remove('active');v.classList.remove('anim-in');});
     $('v-'+view).classList.add('active');
     try{ window.scrollTo(0,0); }catch(e){}
+    if(diam||view==='baca'){ if(view==='beranda')setTimeout(mkSegarkanSaatTampil,60); try{ tabsKeAktif(); }catch(e){} return; }
     if(view==='beranda')renderBeranda();
     if(view==='beranda')setTimeout(mkSegarkanSaatTampil,60);
     if(view==='calc')syncCalcWithAccount();
@@ -6222,7 +6473,7 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
     konsul:['Konsultasi','chat','Sesi 1-on-1 dengan mentor'],kelas:['Kelas','topi','Paket dan kelas'],
     journal:['Jurnal','jurnal','Catat trade kamu'],dashboard:['Statistik','batang','Win rate dan hasil trading'],
     calc:['Kalkulator','hitung','Ukuran lot dan risiko'],accounts:['Profil','orang','Profil, akun trading, dan kode akses'],
-    help:['Bantuan','info','Pertanyaan yang sering muncul'],info:['Informasi','megafon','Media sosial dan kontak FNC']};
+    help:['Bantuan','info','Pertanyaan yang sering muncul'],info:['Informasi','megafon','Tanya admin, grup, dan media sosial']};
   function ikon(n){ return '<svg class=ik aria-hidden=true><use href=#i-'+n+'></use></svg>'; }
   function grupDari(v){ for(const k in GRUP){ if(GRUP[k].indexOf(v)>=0) return k; } return 'beranda'; }
   function halAda(v){ return v!=='kelas' || KELAS_AKTIF; }
@@ -6231,7 +6482,7 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
     return v==='analisa' && tier!=='eks';
   }
   function tandaiMenu(view){
-    const k=grupDari(view);
+    const k=grupDari(view==='baca'?bacaHal():view);
     document.querySelectorAll('.mn').forEach(b=>{ const on=b.dataset.grup===k;
       b.classList.toggle('on',on); if(on)b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
     document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('lain',GRUP[k].indexOf(t.dataset.view)<0));
@@ -6274,6 +6525,13 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
   window.__bukaCari=bukaCari;
   window.__cariKe=(v)=>{ tutupCari(); go(v); };
   window.__cariBerita=(id)=>{ tutupCari(); window.__bukaKiriman('news',id,'Berita'); };
+  window.__cariArsip=async()=>{
+    const q=$('mk-cari').value.trim(); tutupCari();
+    newsKind='umum'; document.querySelectorAll('#news-seg .seg-btn').forEach(b=>b.classList.toggle('active',b.dataset.nk==='umum'));
+    window.__resetSaring('news-list'); $('cari-news').value=q; $('cari-news-box').classList.add('isi'); kataCari['news-list']=q;
+    go('news'); await loadNewsUmum().catch(()=>{});
+    await muatBeritaLama($('news-list').querySelector('[data-lagi]'),true);
+  };
   $('cari-buka').onclick=bukaCari;
   $('cari-tutup').onclick=tutupCari;
   tandaiMenu('beranda');
@@ -6322,6 +6580,7 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
     if(aktif('v-konsul')){ ksCache=null; await showKonsul(true); }
     if(aktif('v-materi'))  await showMateri(true);
     if(aktif('v-beranda')) await renderBeranda();
+    if(aktif('v-baca')) window.__bacaUlang();
     if(!aktif('v-analisa')) await checkAnalisaGate();
   }
 
@@ -6379,7 +6638,8 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
     await store.set(K_ANGATE,'');
     newsCache=null; newsExCache=null; analisaCache=null;
     rekapCache=null; rekapExCache=null; materiCache=null; materiExCache=null;
-    ['news-list','analisa-list','rk-list','mt-list','beranda-body'].forEach(id=>{
+    if(halKini()==='baca') go('beranda',true);
+    ['news-list','analisa-list','rk-list','mt-list','beranda-body','baca-isi','maju-slot'].forEach(id=>{
       if($(id))$(id).innerHTML='';
     });
     ['news-stamp','an-stamp','rk-stamp','mt-stamp'].forEach(id=>{ if($(id))$(id).textContent=''; });
@@ -6450,72 +6710,15 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
   /* ---------- bagian atas & samping Beranda ---------- */
   function gambarAkses(){
     const b=$('akses-baris'); if(!b) return;
-    const nama=tier==='eks'?'Eksklusif':(tier==='umum'?'Umum':'Private');
-    const sapa=profil ? 'Halo, '+esc(profil.nama) : 'Akses '+nama;
-    const ket=tier==='umum' ? 'Punya kode member? Masukkan di sini.'
-      : (profil?'Akses '+nama+'. ':'')+(tier==='eks'?'Semua konten terbuka.':'Rekap, Materi, dan Konsultasi terbuka.');
-    b.innerHTML='<div><b>'+sapa+'</b><span>'+ket+'</span></div>'+
-      (tier==='eks' ? '' : '<button class="btn'+(tier==='umum'?'':' ghost')+'" type="button" onclick="window.__bukaUpgrade()">'+
-        (tier==='umum'?'Masukkan kode':'Kode Eksklusif')+'</button>');
-  }
-  function gambarPintasan(){
-    const p=$('pintasan'); if(!p) return;
-    p.innerHTML=['calendar','journal','calc','challenge','analisa','rekap','materi','konsul'].map(v=>
-      '<button type="button" onclick="window.__go(\''+v+'\')"><span>'+ikon(HAL[v][1])+
-      (halTerkunci(v)?'<i>'+ikon('kunci')+'</i>':'')+'</span>'+HAL[v][0]+'</button>').join('');
-  }
-  function gambarSisi(){
-    const m=$('member-slot'); if(m){
-      m.innerHTML='<h2>Khusus member</h2>'+[['analisa','Eksklusif'],['rekap','Private'],['materi','Private'],['konsul','Private']].map(a=>
-        '<button type="button" class="brs" onclick="window.__go(\''+a[0]+'\')"><span>'+HAL[a[0]][0]+'</span><small>'+
-        (halTerkunci(a[0]) ? ikon('kunci')+a[1] : 'Terbuka')+'</small></button>').join('');
-    }
-    const k=$('komunitas-slot'); if(k){
-      k.innerHTML='<h2>Komunitas</h2>'+
-        '<button type="button" class="brs" onclick="window.__bukaGrup()"><span>Grup WhatsApp publik</span><small>Gratis</small></button>'+
-        '<button type="button" class="brs" onclick="window.__bukaDiscord()"><span>Server Discord</span><small>Tempat sesi live</small></button>'+
-        '<button type="button" class="brs" onclick="window.__tanyaAdmin()"><span>Tanya admin</span><small>Lewat WhatsApp</small></button>';
-    }
+    /* Hanya untuk pengunjung tanpa kode; member mengurus kodenya di Profil. */
+    b.hidden = tier!=='umum';
+    b.innerHTML = b.hidden ? '' : '<span>Punya kode member?</span><button class="btn ghost" type="button" onclick="window.__bukaUpgrade()">Masukkan kode</button>';
   }
   window.__tanyaAdmin=()=>popupInfo({
     ikon:ikon('chat'), judul:'Tanya Admin', sub:'Dijawab langsung oleh tim FNC lewat WhatsApp', tombol:'Tutup',
     isi:'<div class="pilih-admin">'+ADMIN_LIST.map(a=>'<button type="button" class="brs" onclick="window.__konsul(\''+a.kunci+'\')">'+
       '<span>'+a.label+'</span><small>'+a.peran+'</small></button>').join('')+'</div>'
   });
-  /* ---------- rilis penting terdekat ---------- */
-  const NEG={USD:'Amerika Serikat',EUR:'Zona Euro',GBP:'Inggris',JPY:'Jepang',CNY:'China',AUD:'Australia',
-    CAD:'Kanada',NZD:'Selandia Baru',CHF:'Swiss',IDR:'Indonesia'};
-  let rilisDetik=null;
-  const rlWaktu=x=>new Date(x.tgl+'T'+(/^\d{2}:\d{2}$/.test(x.jam||'')?x.jam:'23:59')+':00+07:00').getTime();
-  function rlSisa(ms){
-    const d=Math.max(0,Math.floor(ms/1000)), h=Math.floor(d/86400), j=Math.floor(d%86400/3600),
-      m=Math.floor(d%3600/60), p=n=>String(n).padStart(2,'0');
-    return h>0 ? h+' hari '+j+' jam' : p(j)+':'+p(m)+':'+p(d%60);
-  }
-  async function gambarRilis(){
-    const slot=$('rilis-slot'); if(!slot) return;
-    if(KALENDER_OTOMATIS){
-      if(!$('rilis-tv')) slot.innerHTML='<div class="rilis tv"><div class="rl-atas"><b>Rilis berdampak tinggi</b>'+
-        '<button type="button" onclick="window.__go(\'calendar\')">Semua jadwal</button></div><div id="rilis-tv" class="kal-tv-kotak"></div></div>';
-      bingkaiKalTV($('rilis-tv'),'1'); return;
-    }
-    let isi=[]; try{ isi=(await loadKalender()).items||[]; }catch(e){}
-    const kini=Date.now();
-    const depan=isi.filter(x=>x&&x.tgl&&+x.dmp>=3&&rlWaktu(x)>kini).sort((a,b)=>rlWaktu(a)-rlWaktu(b)).slice(0,3);
-    clearInterval(rilisDetik);
-    if(!depan.length){ slot.innerHTML=''; return; }
-    const a=depan[0], jamnya=x=>/^\d{2}:\d{2}$/.test(x.jam||'')?x.jam.replace(':','.')+' WIB':'';
-    const hari=x=>{ const t=x.tgl.split('-'); return +t[2]+' '+BLN[+t[1]-1]; };
-    slot.innerHTML='<div class="rilis"><div class="rl-atas"><span>Rilis penting terdekat</span>'+
-      '<button type="button" onclick="window.__go(\'calendar\')">Buka kalender</button></div>'+
-      '<div class="rl-isi"><div><b>'+esc(a.nama)+'</b><span>'+esc(NEG[a.neg]||a.neg||'')+', '+hari(a)+(jamnya(a)?', '+jamnya(a):'')+'</span></div>'+
-      '<strong id="rl-hitung"></strong></div>'+
-      (depan.length>1?'<div class="rl-lain">'+depan.slice(1).map(x=>'<div><span>'+esc(x.nama)+'</span><small>'+hari(x)+', '+(jamnya(x)||'seharian')+'</small></div>').join('')+'</div>':'')+
-      '</div>';
-    const detak=()=>{ const el=$('rl-hitung'); if(!el){ clearInterval(rilisDetik); return; }
-      const s=rlWaktu(a)-Date.now(); if(s<=0){ gambarRilis(); return; } el.textContent=rlSisa(s); };
-    detak(); rilisDetik=setInterval(detak,1000);
-  }
   /* ---------- PENGUMUMAN ----------
      Diambil dari pengumuman.json. Kalau berkasnya tidak ada, kosong, atau
      semua item sudah lewat masa tayang -> bagian ini tidak muncul sama sekali. */
@@ -6586,7 +6789,7 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
   }
   let berandaJatuhTempo=null;   /* kapan Beranda perlu digambar ulang berikutnya */
   async function renderBeranda(){
-    gambarAkses(); gambarPintasan(); gambarSisi(); gambarRilis();
+    gambarAkses();
     const body=$('beranda-body');
     if(!body.innerHTML)body.innerHTML='<div class="feed-empty">Memuat berita...</div>';
 
@@ -6780,7 +6983,7 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
     /* Lebar nol = Beranda sedang tersembunyi; dipasang ulang saat tampil. */
     mkWidgetSiap = !!(w0 && w0.clientWidth > 0);
     if(!mkWidgetSiap) return;
-    const L=mkDaftarKat(); kotak.innerHTML='';
+    const L=mkDaftarKat(); kotak.innerHTML=''; kotak.style.height='';
     if(!L.length){
       kotak.innerHTML='<div class="mk-kosong">Belum ada pair favorit.<br>'+
         '<button type="button" class="btn ghost" onclick="window.__bukaCari()">Pilih pair</button></div>';
@@ -6788,6 +6991,8 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
     }
     const gelap=mkGelap(), bg=mkWarnaHal(), dasar={colorTheme:gelap?'dark':'light',isTransparent:false,
       backgroundColor:bg,showSymbolLogo:true,locale:'id',width:'100%',height:'100%'};
+    /* TradingView menggambar garis tepi di dalam bingkainya. Bingkai dibuat sedikit
+       lebih besar dari kotaknya, jadi garis itu jatuh di luar dan terpotong. */
     let alamat,cfg,tinggi;
     if(mkLebar()){
       cfg=Object.assign({symbolsGroups:[{name:'Pair',symbols:L.map(p=>({name:p.s,displayName:p.n+(p.d?'  '+p.d:'')}))}]},dasar);
@@ -6799,7 +7004,7 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
     }
     const f=mkBingkai('https://s.tradingview.com/embed-widget/'+alamat+'/?locale=id#'+
       encodeURIComponent(JSON.stringify(cfg)),tinggi+'px');
-    f.title='Harga pair dari TradingView'; f.style.background=bg; kotak.appendChild(f);
+    f.title='Harga pair dari TradingView'; f.style.background=bg; kotak.style.height=tinggi+'px'; kotak.classList.toggle('sempit',!mkLebar()); f.style.height=''; kotak.appendChild(f);
   }
 
   function mkAlamatChart(sym){
@@ -6918,6 +7123,8 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
         ikon(HAL[v][1])+'<span><b>'+HAL[v][0]+'</b><small>'+HAL[v][2]+'</small></span></button>').join('');
       if(kabar.length) h+='<h3>Berita</h3>'+kabar.map(x=>'<button type="button" class="hs-hal" onclick="window.__cariBerita(\''+
         String(x.id||'').replace(/[^\w-]/g,'')+'\')">'+ikon('koran')+'<span><b>'+esc(x.title)+'</b><small>'+waktuRingkas(x)+'</small></span></button>').join('');
+      if(newsCache&&newsCache.sisa&&k.length>2) h+=(kabar.length?'':'<h3>Berita</h3>')+'<button type="button" class="hs-hal" onclick="window.__cariArsip()">'+
+        ikon('cari')+'<span><b>Cari di semua berita</b><small>Termasuk berita lama</small></span></button>';
       if(!r.length){
         h+='<div class="mk-kosong">'+(h?'Pair itu tidak ada di daftar kami.':'Tidak ditemukan.')+
           '<br><button type="button" class="btn ghost" id="mk-coba">Coba buka chart '+esc(q.toUpperCase())+'</button></div>';
@@ -7182,6 +7389,7 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
   /* Buka tab lalu gulirkan ke kiriman yang diklik — bukan sekadar pindah tab.
      Segmen (Umum/Eksklusif) ikut disesuaikan supaya kirimannya benar-benar ada. */
   async function bukaKiriman(view,id,sumber){
+    if(id&&(view==='news'||view==='analisa')){ bukaBaca(view==='analisa'?'analisa':'berita',id); return; }
     if(view==='news'){
       const mau = (sumber==='Eksklusif') ? 'eks' : 'umum';
       if(newsKind!==mau){
@@ -7245,11 +7453,12 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
   };
   /* Kartu sorotan untuk kiriman teratas. Kalau isiPenuh diisi, isinya
      bisa dibuka langsung di tempat tanpa berpindah ke kartu lain. */
-  function kartuSorotan(it,sumber,view,aksi,isiPenuh){
+  function kartuSorotan(it,sumber,view){
+    const idB=String(it.id||'').replace(/[^\w-]/g,''), jn=view==='analisa'?'analisa':'berita';
     const gbr=it.thumb||it.image||((it.images||[])[0])||'';
     const tampilLbl=LABEL[sumber]||sumber;
     const ringkas=potongTeks(it.body,150);
-    return '<div class="utama" data-kid="'+esc(it.id||'')+'" onclick="'+aksi+'">'+
+    return '<div class="utama" data-kid="'+esc(it.id||'')+'" data-baca="'+jn+'" data-id="'+idB+'">'+
       '<div class="utama-gbr">'+
         (gbr?'<img src="'+esc(gbr)+'" alt="" loading="lazy">'
             :'<div class="ph">'+(IKON[sumber]||'<svg class=ik aria-hidden=true><use href=#i-dok></use></svg>')+'</div>')+
@@ -7260,11 +7469,9 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
         (it.title?'<h3>'+esc(it.title)+'</h3>':'<h3>&mdash;</h3>')+
         (ringkas?'<p>'+esc(ringkas)+'</p>':'')+
         '<div class="utama-kaki">'+
-          '<span class="utama-baca">Baca selengkapnya</span>'+
+          '<a class="utama-baca" href="#'+jn+'='+idB+'">Baca selengkapnya</a>'+
           '<span class="hc-date">'+stempelWaktu(it)+'</span>'+
         '</div>'+
-        (isiPenuh?'<div class="utama-full"><div class="feed-body">'+
-          waFormat(it.body)+'</div></div>':'')+
         /* Kiriman teratas dipajang sebagai kartu sorotan, bukan kartu biasa,
            jadi tombol bagikannya dipasang di sini juga. */
         (it.id&&(view==='news'||view==='analisa')
@@ -7341,7 +7548,7 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
     document.body.dataset.tier=t;
     const ab=$('akses-btn'); if(ab){ ab.hidden=(t==='eks'); ab.textContent=(t==='umum'?'Masukkan kode':'Kode Eksklusif'); }
     try{ terapkanProfil(); }catch(e){}
-    try{ gambarAkses(); gambarPintasan(); gambarSisi(); }catch(e){}
+    try{ gambarAkses(); }catch(e){}
   }
 
   /* Menyembunyikan tab yang tidak termasuk masa percobaan.
@@ -7623,6 +7830,7 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
     trades=(await store.get(K_TR))||[];
     settings=(await store.get(K_SET))||{kurs:17000};
     profil=(await store.get(K_PROFIL))||null;
+    maju=majuRapi(await store.get(K_MAJU));
     let tSimpan=await store.get(K_TIER);
     /* 'trial' adalah sisa sistem lama — pemakainya dinaikkan jadi UMUM,
        yang aksesnya justru lebih luas (dapat Kalender juga). */
