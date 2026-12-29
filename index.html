@@ -210,13 +210,29 @@
   .overlay{position:fixed;inset:0;background:rgba(31,41,55,.72);display:flex;align-items:center;
     justify-content:center;padding:20px;z-index:99;}
   .overlay[hidden]{display:none;}
+  /* Kartu pop-up. Dulu kelas ini tidak punya latar, jadi tulisannya
+     menumpuk dengan halaman di belakangnya. */
+  .gate-card{background:var(--cream-bg);color:var(--teks-isi);border:1px solid var(--line-2);
+    border-radius:16px;max-width:430px;width:100%;padding:22px;
+    max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow-y:auto;
+    box-shadow:0 20px 60px rgba(0,0,0,.3);}
+  .gate-card.peng-kotak{overflow:hidden;}
+  .peng-isi>p{margin:0;font-size:13px;line-height:1.7;}
+  .peng-isi>p+p{margin-top:10px;}
+  #profil-nama{text-transform:none;letter-spacing:normal;}
+  /* Di HP berlayar pendek isinya digulir dan tombolnya tetap terlihat;
+     dulu tombol 'Mulai Jelajahi' jatuh di luar layar dan tidak bisa dipencet. */
   .welcome{background:var(--cream-bg);border-radius:14px;max-width:520px;width:100%;overflow:hidden;
+    display:flex;flex-direction:column;max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);
     box-shadow:0 20px 60px rgba(0,0,0,.3);}
   .welcome-top{background:var(--pop-kepala);padding:26px 26px 22px;text-align:center;}
   .welcome-top img{height:62px;margin-bottom:12px;}
   .welcome-top h2{color:#fff;margin:0 0 5px;font-size:19px;}
   .welcome-top p{color:#9A9A9A;margin:0;font-size:12.5px;}
-  .welcome-body{padding:22px 26px 26px;}
+  .welcome-top{flex:0 0 auto;}
+  .welcome-body{padding:22px 26px 0;overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0;}
+  .welcome-body>.welcome-actions{position:sticky;bottom:0;background:var(--cream-bg);padding:12px 0 20px;}
+  @media(max-height:740px){ .welcome-top{padding:14px 20px 12px;} .welcome-top img{height:40px;margin-bottom:6px;} }
   .welcome-body ul{margin:0 0 18px;padding-left:19px;font-size:13.5px;line-height:1.75;color:var(--slate-2);}
   .welcome-body ul b{color:var(--slate);}
   .welcome-actions{display:flex;gap:9px;flex-wrap:wrap;}
@@ -1702,12 +1718,13 @@
      tak terlihat karena harus digeser buta. Sekarang ada tombol geser,
      bayangan di tepi sebagai penanda masih ada lanjutannya, dan tab yang
      sedang aktif otomatis digeser ke tengah. */
-  .tabs-bungkus{position:relative;display:flex;align-items:stretch;}
+  .tabs-bungkus{position:relative;display:flex;align-items:stretch;--tepi-tab:#1F2937;}
+  html[data-tema="gelap"] .tabs-bungkus{--tepi-tab:#181818;}
   .tabs-bungkus .tabs{flex:1;min-width:0;scroll-behavior:smooth;}
   .tabs-bungkus::before,.tabs-bungkus::after{content:'';position:absolute;top:0;bottom:0;
     width:26px;pointer-events:none;z-index:31;opacity:0;transition:opacity .2s;}
-  .tabs-bungkus::before{left:0;background:linear-gradient(90deg,var(--hal),transparent);}
-  .tabs-bungkus::after{right:0;background:linear-gradient(270deg,var(--hal),transparent);}
+  .tabs-bungkus::before{left:0;background:linear-gradient(90deg,var(--tepi-tab),transparent);}
+  .tabs-bungkus::after{right:0;background:linear-gradient(270deg,var(--tepi-tab),transparent);}
   .tabs-bungkus.ada-kiri::before{opacity:.95;}
   .tabs-bungkus.ada-kanan::after{opacity:.95;}
   .tabs-nav{flex:0 0 30px;border:0;background:transparent;color:var(--orange-deep);
@@ -1845,7 +1862,7 @@
       letter-spacing:.09em;text-transform:uppercase;margin-bottom:5px;">Nama Panggilan</label>
     <input id="profil-nama" class="gate-input" placeholder="Contoh: Radit" maxlength="24" autocomplete="off">
     <div class="gate-err" id="profil-err" hidden>Isi nama panggilan dulu ya.</div>
-    <div style="background:#FFF7ED;border-left:3px solid var(--orange);border-radius:0 8px 8px 0;
+    <div style="background:var(--cream);border-left:3px solid var(--orange);border-radius:0 8px 8px 0;
       padding:11px 13px;margin:13px 0 0;font-size:12px;color:var(--slate-2);line-height:1.65;">
       <b>Perlu kamu tahu:</b> profil dan jurnal tersimpan di <b>perangkat ini</b>, bukan di server.
       Kalau ganti HP atau hapus data browser, isinya hilang. Sinkronisasi antar-perangkat menyusul.
@@ -1860,7 +1877,7 @@
 
 <div class="overlay" id="upgrade-overlay" hidden>
   <div class="gate-card">
-    <h3 style="margin:0 0 6px;font-size:17px;">Masukkan Kode Eksklusif</h3>
+    <h3 style="margin:0 0 6px;font-size:17px;">Masukkan Kode Akses</h3>
     <p style="font-size:13px;color:var(--slate-2);line-height:1.65;margin:0 0 14px;">
       Masukkan kode member yang kamu terima dari admin untuk membuka akses lebih lengkap.
     </p>
@@ -1892,7 +1909,7 @@
         <li><b>Berita</b> &mdash; update market &amp; jadwal news penting</li>
         <li><b>Jurnal &amp; Statistik</b> &mdash; catat trade, win rate dan P/L dihitung otomatis</li>
         <li><b>Kalkulator</b> &mdash; ukuran lot dari risiko, nilai pip, cek R:R</li>
-        <li><b>Kelas</b> &mdash; pilihan kelas &amp; keanggotaan FNC</li>
+        <li data-khusus-kelas><b>Kelas</b> &mdash; pilihan kelas &amp; keanggotaan FNC</li>
       </ul>
       <div class="note">
         <b>Semua di atas gratis dibuka</b>, tanpa kode apa pun. Isi khusus member
@@ -1933,7 +1950,7 @@
   <div class="tabs-bungkus"><button class="tabs-nav kiri" id="tabs-kiri" type="button" aria-label="Tab sebelumnya">&#10094;</button><div class="tabs" id="tabs">
     <button class="tab active" data-view="beranda">Beranda</button>
     <button class="tab" data-view="news">Berita</button>
-    <button class="tab" data-view="kelas">Kelas</button>
+    <button class="tab" data-view="kelas" data-khusus-kelas>Kelas</button>
     <button class="tab" data-view="challenge">Challenge</button>
     <button class="tab" data-view="konsul">Konsultasi<span class="lockdot" id="ks-lockdot">&#128274;</span></button>
     <button class="tab" data-view="analisa">Analisa<span class="lockdot" id="an-lockdot">&#128274;</span></button>
@@ -3267,8 +3284,8 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
           (punyaKode
             ? '<button class="btn" type="button" onclick="window.__go(\'accounts\')">'+
               'Masukkan Kode di Profil</button>'
-            : '<button class="btn" type="button" onclick="window.__go(\'kelas\')">'+
-              'Lihat Kelas &amp; Cara Gabung</button>'+
+            : '<button class="btn" type="button" onclick="window.__keGabung()">'+
+              TBL_GABUNG+'</button>'+
               '<button class="btn ghost" type="button" onclick="window.__go(\'accounts\')">'+
               'Sudah Punya Kode? Masukkan di Profil</button>')+
         '</div>'+
@@ -3920,7 +3937,7 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
      Isinya ditulis di sini (bukan dari berkas luar) supaya tetap
      terbaca walau koneksi member sedang buruk.
      ============================================================ */
-  const HP_DATA=[["Mulai di Sini", "&#128075;", [["Saya baru pertama masuk, harus mulai dari mana?", "Tiga langkah saja:<ol><li>Buka tab <b>Profil</b>, isi namamu. Ini dipakai menandai catatan jurnalmu.</li><li>Masih di Profil, buat <b>akun trading</b> — isi nama akun, broker, mata uang, dan saldo awal. Saldo awal dipakai menghitung risiko.</li><li>Buka tab <b>Jurnal</b>, tekan <b>+ Trade Baru</b>, pilih mode <b>Cepat</b>.</li></ol>Selesai. Statistik langsung terisi sendiri."], ["Apa bedanya Umum, Private, dan Eksklusif?", "<b>Umum</b> bisa melihat Beranda, Berita, Kelas, Kalender, Jurnal, Statistik, dan Kalkulator — gratis tanpa kode.<br><b>Private</b> menambah Rekap Live dan Materi.<br><b>Eksklusif</b> menambah Analisa, Berita Eksklusif, Rekap dan Materi Eksklusif, plus prioritas konsultasi."], ["Data saya disimpan di mana? Aman?", "Jurnal, akun, dan profilmu disimpan <b>di dalam browser HP atau laptopmu sendiri</b> — tidak dikirim ke server mana pun. Artinya tidak ada yang bisa melihatnya selain kamu.<br><br>Konsekuensinya: kalau kamu menghapus data browser atau ganti HP, catatanmu ikut hilang. Makanya <b>rutin tekan tombol Backup</b> di tab Jurnal."]]], ["Jurnal Trading", "&#128221;", [["Cara mencatat trade paling cepat", "Tab <b>Jurnal</b> &rarr; <b>+ Trade Baru</b> &rarr; pilih <b>Cepat</b>. Isi market, arah, entry, stop loss, take profit, dan hasil. Tanggal, jam, dan akun diisi sistem otomatis."], ["Cara menempel banyak trade sekaligus", "Tab <b>Jurnal</b> &rarr; <b>+ Trade Baru</b> &rarr; <b>Tempel</b>. Tulis <b>satu trade satu baris</b> dengan format:<br><code>MARKET | ARAH | ENTRY | SL | TP | HASIL</code><br>Contoh:<br><code>XAUUSD | buy | 4450 | 4440 | 4470 | win</code><br><br>Arah boleh <code>buy</code>/<code>sell</code> atau <code>beli</code>/<code>jual</code>. Hasil boleh <code>win</code>/<code>loss</code>/<code>be</code>. Koma dianggap titik desimal, jadi <code>1,0850</code> juga diterima.<br><br>Tekan <b>Periksa Dulu</b> untuk melihat mana yang sudah benar sebelum disimpan."], ["Apa itu Risk % dan kenapa wajib diisi?", "Risk % adalah berapa persen saldo yang kamu pertaruhkan di satu trade. Contoh: saldo $1.000 dengan risk 1% berarti kamu siap rugi $10 kalau kena stop loss.<br><br>Ini <b>wajib</b> karena seluruh perhitungan untung-rugi di tab Statistik memakai angka ini. Kalau kosong, statistikmu jadi nol."], ["Kenapa Net P/L saya beda dengan saldo di broker?", "Angka di sini adalah <b>hasil teoretis</b> berdasarkan jarak stop loss dan take profit — bukan harga eksekusi asli dari broker.<br><br>Perbedaan wajar muncul karena spread, komisi, swap, dan slippage. Untuk mencocokkan saldo asli, tetap pakai laporan dari brokermu."], ["Cara mengamankan catatan jurnal", "Tab <b>Jurnal</b> &rarr; tombol <b>Backup</b>. Sebuah berkas akan terunduh — simpan di Google Drive atau kirim ke chat WhatsApp dirimu sendiri.<br><br>Untuk mengembalikannya di HP baru: tekan <b>Restore</b>, pilih berkas itu.<br><br>Biasakan backup <b>seminggu sekali</b>."]]], ["Kode Akses & Keanggotaan", "&#128273;", [["Di mana memasukkan kode akses?", "Tab <b>Profil</b> &rarr; tombol <b>Masukkan Kode</b>. Setelah kodenya benar, tab yang terkunci langsung terbuka."], ["Kode saya ditolak, padahal sudah benar", "Coba periksa:<ul><li>Huruf besar-kecil dan tanda hubung sudah persis sama</li><li>Tidak ada spasi ikut tersalin di depan atau belakang</li><li>Masa aktif keanggotaanmu belum habis</li></ul>Kalau tetap ditolak, hubungi admin lewat tab Konsultasi di Beranda."], ["Saya sudah bayar tapi tab masih terkunci", "Kode dikirim admin secara manual setelah pembayaran dicek. Kalau sudah lewat beberapa jam dan belum ada kabar, chat admin dan sertakan bukti transfernya."], ["Kenapa saya diminta memasukkan kode lagi?", "Biasanya karena data browser terhapus, memakai mode penyamaran, atau berpindah perangkat. Kodenya masih berlaku — tinggal masukkan lagi di tab Profil."]]], ["Market & Chart", "&#128200;", [["Cara membuka chart sebuah pair", "Di <b>Beranda</b>, ketik nama pair di kotak <b>Cari Pair</b> — bisa pakai kode (<code>gbpjpy</code>) atau nama Indonesia (<code>emas</code>, <code>minyak</code>). Pencet hasilnya, harganya langsung muncul, lalu tekan <b>Buka Chart</b> untuk melihat chart layar penuh beserta alat analisanya.<br><br>Harga beberapa pair utama juga berjalan otomatis di pita <b>Harga Berjalan</b> paling atas."], ["Pair yang saya cari tidak ada di daftar", "Ketik saja simbolnya, nanti muncul tombol <b>Coba buka</b>. Sebagian besar simbol TradingView bisa dibuka lewat jalur itu."], ["Bisakah analisa di chart saya simpan?", "Coretan di chart ini <b>tidak bisa disimpan</b>, karena chart-nya tidak terhubung ke akun TradingView-mu. Begitu ditutup, coretannya hilang.<br><br>Tapi ada <b>ikon kamera</b> di pojok chart — pakai itu untuk menyimpan analisamu sebagai gambar. Untuk analisa yang tersimpan permanen, pakai TradingView atau MT5 milikmu sendiri."], ["Harganya tidak muncul / kosong", "Hampir selalu masalah koneksi. Coba muat ulang halaman. Kalau memakai penghemat data atau pemblokir iklan, coba matikan dulu untuk situs ini."]]], ["Konsultasi 1-on-1", "&#128172;", [["Siapa yang bisa ikut konsultasi?", "Konsultasi 1-on-1 adalah benefit paket <b>Lifetime</b> dan <b>Eksklusif</b>.<br><br><b>Lifetime</b> mengajukan slot dari jadwal yang tersedia. <b>Eksklusif</b> mendapat prioritas, plus bisa mengajukan waktu sendiri di luar jadwal."], ["Cara mengajukan sesi", "Tab <b>Konsultasi</b> &rarr; pilih slot berstatus <b>Kosong</b> &rarr; tekan <b>Ajukan Slot Ini</b>. WhatsApp terbuka dengan pesan yang sudah terisi — tinggal kirim, lalu tunggu konfirmasi admin."], ["Kenapa ajuan saya ditolak karena waktu?", "Pengajuan ditutup <b>1 jam sebelum sesi dimulai</b>, supaya mentor sempat menyiapkan bahan dan meninjau jurnalmu. Silakan pilih jadwal lain."], ["Status slot belum berubah padahal admin sudah membalas", "Jadwal diperbarui admin secara manual, biasanya 15&ndash;30 menit. <b>Konfirmasi dari admin lebih berlaku</b> daripada tampilan di halaman ini."], ["Slot saya keduluan orang lain", "Bisa terjadi kalau dua orang mengajukan berbarengan. Admin akan menawarkan jadwal terdekat yang masih kosong."]]], ["Statistik & Kalkulator", "&#128202;", [["Cara membaca tab Statistik", "<b>Win Rate</b> — persentase trade yang untung.<br><b>Profit Factor</b> — total untung dibagi total rugi; di atas 1 berarti secara keseluruhan kamu untung.<br><b>Drawdown</b> — penurunan terdalam dari puncak saldo.<br><b>Equity Curve</b> — grafik naik-turun saldomu dari waktu ke waktu."], ["Statistik saya kosong padahal sudah ada trade", "Paling sering karena <b>Risk %</b> belum terisi di trade-trade itu. Buka trade-nya, isi Risk %, lalu statistik langsung terhitung."], ["Cara pakai Kalkulator", "Tab <b>Kalkulator</b> punya empat alat: nilai pip, ukuran lot dari risiko, hitung untung-rugi, dan rasio risk-reward. Pilih instrumennya dulu di bagian atas, karena tiap instrumen beda ukuran kontraknya."], ["Ukuran lot dari kalkulator beda dengan broker saya", "Ukuran kontrak tiap broker bisa berbeda. Cek spesifikasi kontrak di brokermu, lalu sesuaikan kolom <b>Contract Size</b> di kalkulator."]]], ["Tampilan & Lainnya", "&#9881;&#65039;", [["Cara mengubah mode gelap atau terang", "Tekan ikon matahari/bulan di pojok kanan atas halaman. Pilihanmu tersimpan di perangkat ini."], ["Kartu sapaan di Beranda bisa disembunyikan?", "Bisa. Tekan tanda <b>&#10005;</b> di pojok kanan atas kartu sapaan. Dia akan muncul lagi saat kamu membuka website berikutnya."], ["Tombol Tanya AI tidak berfungsi", "AI Agent sedang dalam perbaikan. Sementara ini pertanyaanmu dijawab langsung oleh Admin Yudhis lewat WhatsApp — tombolnya sudah otomatis mengarah ke sana."], ["Halaman terasa lambat dibuka", "Coba muat ulang halaman. Kalau tab Berita yang terasa berat, itu karena berkas gambarnya besar — tim sedang mengerjakan perbaikannya."], ["Saya menemukan masalah lain", "Chat admin lewat tab <b>Konsultasi</b> di Beranda. Sertakan tangkapan layar dan sebutkan tab mana yang bermasalah — itu sangat membantu mempercepat perbaikan."]]]];
+  const HP_DATA=[["Mulai di Sini", "&#128075;", [["Saya baru pertama masuk, harus mulai dari mana?", "Tiga langkah saja:<ol><li>Buka tab <b>Profil</b>, isi namamu. Ini dipakai menandai catatan jurnalmu.</li><li>Masih di Profil, buat <b>akun trading</b> — isi nama akun, broker, mata uang, dan saldo awal. Saldo awal dipakai menghitung risiko.</li><li>Buka tab <b>Jurnal</b>, tekan <b>+ Trade Baru</b>, pilih mode <b>Cepat</b>.</li></ol>Selesai. Statistik langsung terisi sendiri."], ["Apa bedanya Umum, Private, dan Eksklusif?", "<b>Umum</b> bisa melihat Beranda, Berita, Kalender, Jurnal, Statistik, dan Kalkulator — gratis tanpa kode.<br><b>Private</b> menambah Rekap Live dan Materi.<br><b>Eksklusif</b> menambah Analisa, Berita Eksklusif, Rekap dan Materi Eksklusif, plus prioritas konsultasi."], ["Data saya disimpan di mana? Aman?", "Jurnal, akun, dan profilmu disimpan <b>di dalam browser HP atau laptopmu sendiri</b> — tidak dikirim ke server mana pun. Artinya tidak ada yang bisa melihatnya selain kamu.<br><br>Konsekuensinya: kalau kamu menghapus data browser atau ganti HP, catatanmu ikut hilang. Makanya <b>rutin tekan tombol Backup</b> di tab Jurnal."]]], ["Jurnal Trading", "&#128221;", [["Cara mencatat trade paling cepat", "Tab <b>Jurnal</b> &rarr; <b>+ Trade Baru</b> &rarr; pilih <b>Cepat</b>. Isi market, arah, entry, stop loss, take profit, dan hasil. Tanggal, jam, dan akun diisi sistem otomatis."], ["Cara menempel banyak trade sekaligus", "Tab <b>Jurnal</b> &rarr; <b>+ Trade Baru</b> &rarr; <b>Tempel</b>. Tulis <b>satu trade satu baris</b> dengan format:<br><code>MARKET | ARAH | ENTRY | SL | TP | HASIL</code><br>Contoh:<br><code>XAUUSD | buy | 4450 | 4440 | 4470 | win</code><br><br>Arah boleh <code>buy</code>/<code>sell</code> atau <code>beli</code>/<code>jual</code>. Hasil boleh <code>win</code>/<code>loss</code>/<code>be</code>. Koma dianggap titik desimal, jadi <code>1,0850</code> juga diterima.<br><br>Tekan <b>Periksa Dulu</b> untuk melihat mana yang sudah benar sebelum disimpan."], ["Apa itu Risk % dan kenapa wajib diisi?", "Risk % adalah berapa persen saldo yang kamu pertaruhkan di satu trade. Contoh: saldo $1.000 dengan risk 1% berarti kamu siap rugi $10 kalau kena stop loss.<br><br>Ini <b>wajib</b> karena seluruh perhitungan untung-rugi di tab Statistik memakai angka ini. Kalau kosong, statistikmu jadi nol."], ["Kenapa Net P/L saya beda dengan saldo di broker?", "Angka di sini adalah <b>hasil teoretis</b> berdasarkan jarak stop loss dan take profit — bukan harga eksekusi asli dari broker.<br><br>Perbedaan wajar muncul karena spread, komisi, swap, dan slippage. Untuk mencocokkan saldo asli, tetap pakai laporan dari brokermu."], ["Cara mengamankan catatan jurnal", "Tab <b>Jurnal</b> &rarr; tombol <b>Backup</b>. Sebuah berkas akan terunduh — simpan di Google Drive atau kirim ke chat WhatsApp dirimu sendiri.<br><br>Untuk mengembalikannya di HP baru: tekan <b>Restore</b>, pilih berkas itu.<br><br>Biasakan backup <b>seminggu sekali</b>."]]], ["Kode Akses & Keanggotaan", "&#128273;", [["Di mana memasukkan kode akses?", "Tab <b>Profil</b> &rarr; tombol <b>Masukkan Kode</b>. Setelah kodenya benar, tab yang terkunci langsung terbuka."], ["Kode saya ditolak, padahal sudah benar", "Coba periksa:<ul><li>Huruf besar-kecil dan tanda hubung sudah persis sama</li><li>Tidak ada spasi ikut tersalin di depan atau belakang</li><li>Masa aktif keanggotaanmu belum habis</li></ul>Kalau tetap ditolak, hubungi admin lewat menu Konsultasi di Beranda."], ["Saya sudah bayar tapi tab masih terkunci", "Kode dikirim admin secara manual setelah pembayaran dicek. Kalau sudah lewat beberapa jam dan belum ada kabar, chat admin dan sertakan bukti transfernya."], ["Kenapa saya diminta memasukkan kode lagi?", "Biasanya karena data browser terhapus, memakai mode penyamaran, atau berpindah perangkat. Kodenya masih berlaku — tinggal masukkan lagi di tab Profil."]]], ["Market & Chart", "&#128200;", [["Cara membuka chart sebuah pair", "Di <b>Beranda</b>, ketik nama pair di kotak <b>Cari Pair</b> — bisa pakai kode (<code>gbpjpy</code>) atau nama Indonesia (<code>emas</code>, <code>minyak</code>). Pencet hasilnya, harganya langsung muncul, lalu tekan <b>Buka Chart</b> untuk melihat chart layar penuh beserta alat analisanya.<br><br>Harga beberapa pair utama juga berjalan otomatis di pita <b>Harga Berjalan</b> paling atas."], ["Pair yang saya cari tidak ada di daftar", "Ketik saja simbolnya, nanti muncul tombol <b>Coba buka</b>. Sebagian besar simbol TradingView bisa dibuka lewat jalur itu."], ["Bisakah analisa di chart saya simpan?", "Coretan di chart ini <b>tidak bisa disimpan</b>, karena chart-nya tidak terhubung ke akun TradingView-mu. Begitu ditutup, coretannya hilang.<br><br>Tapi ada <b>ikon kamera</b> di pojok chart — pakai itu untuk menyimpan analisamu sebagai gambar. Untuk analisa yang tersimpan permanen, pakai TradingView atau MT5 milikmu sendiri."], ["Harganya tidak muncul / kosong", "Hampir selalu masalah koneksi. Coba muat ulang halaman. Kalau memakai penghemat data atau pemblokir iklan, coba matikan dulu untuk situs ini."]]], ["Konsultasi 1-on-1", "&#128172;", [["Siapa yang bisa ikut konsultasi?", "Konsultasi 1-on-1 adalah benefit paket <b>Lifetime</b> dan <b>Eksklusif</b>.<br><br><b>Lifetime</b> mengajukan slot dari jadwal yang tersedia. <b>Eksklusif</b> mendapat prioritas, plus bisa mengajukan waktu sendiri di luar jadwal."], ["Cara mengajukan sesi", "Tab <b>Konsultasi</b> &rarr; pilih slot berstatus <b>Kosong</b> &rarr; tekan <b>Ajukan Slot Ini</b>. WhatsApp terbuka dengan pesan yang sudah terisi — tinggal kirim, lalu tunggu konfirmasi admin."], ["Kenapa ajuan saya ditolak karena waktu?", "Pengajuan ditutup <b>1 jam sebelum sesi dimulai</b>, supaya mentor sempat menyiapkan bahan dan meninjau jurnalmu. Silakan pilih jadwal lain."], ["Status slot belum berubah padahal admin sudah membalas", "Jadwal diperbarui admin secara manual, biasanya 15&ndash;30 menit. <b>Konfirmasi dari admin lebih berlaku</b> daripada tampilan di halaman ini."], ["Slot saya keduluan orang lain", "Bisa terjadi kalau dua orang mengajukan berbarengan. Admin akan menawarkan jadwal terdekat yang masih kosong."]]], ["Statistik & Kalkulator", "&#128202;", [["Cara membaca tab Statistik", "<b>Win Rate</b> — persentase trade yang untung.<br><b>Profit Factor</b> — total untung dibagi total rugi; di atas 1 berarti secara keseluruhan kamu untung.<br><b>Drawdown</b> — penurunan terdalam dari puncak saldo.<br><b>Equity Curve</b> — grafik naik-turun saldomu dari waktu ke waktu."], ["Statistik saya kosong padahal sudah ada trade", "Paling sering karena <b>Risk %</b> belum terisi di trade-trade itu. Buka trade-nya, isi Risk %, lalu statistik langsung terhitung."], ["Cara pakai Kalkulator", "Tab <b>Kalkulator</b> punya empat alat: nilai pip, ukuran lot dari risiko, hitung untung-rugi, dan rasio risk-reward. Pilih instrumennya dulu di bagian atas, karena tiap instrumen beda ukuran kontraknya."], ["Ukuran lot dari kalkulator beda dengan broker saya", "Ukuran kontrak tiap broker bisa berbeda. Cek spesifikasi kontrak di brokermu, lalu sesuaikan kolom <b>Contract Size</b> di kalkulator."]]], ["Tampilan & Lainnya", "&#9881;&#65039;", [["Cara mengubah mode gelap atau terang", "Tekan ikon matahari/bulan di pojok kanan atas halaman. Pilihanmu tersimpan di perangkat ini."], ["Kartu sapaan di Beranda bisa disembunyikan?", "Bisa. Tekan tanda <b>&#10005;</b> di pojok kanan atas kartu sapaan. Dia akan muncul lagi saat kamu membuka website berikutnya."], ["Tombol Tanya AI tidak berfungsi", "AI Agent sedang dalam perbaikan. Sementara ini pertanyaanmu dijawab langsung oleh Admin Yudhis lewat WhatsApp — tombolnya sudah otomatis mengarah ke sana."], ["Halaman terasa lambat dibuka", "Coba muat ulang halaman. Kalau tab Berita yang terasa berat, itu karena berkas gambarnya besar — tim sedang mengerjakan perbaikannya."], ["Saya menemukan masalah lain", "Chat admin lewat menu <b>Konsultasi</b> di Beranda. Sertakan tangkapan layar dan sebutkan tab mana yang bermasalah — itu sangat membantu mempercepat perbaikan."]]]];
   let hpKategori='';
 
   function hpTandai(teks,q){
@@ -3961,7 +3978,7 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
     $('hp-isi').innerHTML = total
       ? (q ? hpTandai(out,q) : out)
       : '<div class="hp-kosong"><b>Belum ketemu jawabannya?</b><br>'+
-        'Coba kata kunci lain, atau chat admin lewat tab Konsultasi di Beranda.</div>';
+        'Coba kata kunci lain, atau chat admin lewat menu Konsultasi di Beranda.</div>';
   }
   window.__hpBuka=(b)=>{ b.parentNode.classList.toggle('buka'); };
   function hpChips(){
@@ -4207,7 +4224,7 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
   }
   let ksInfoTampil=false;
   window.__ksInfo=()=>{
-    $('ks-info-isi').innerHTML=
+    const isi=
       '<div class="peng-item">'+
         '<div class="ks-step"><div class="n">1</div><p>Pilih slot yang berstatus '+
         '<b>Kosong</b> di daftar jadwal.</p></div>'+
@@ -4237,9 +4254,12 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
           'menjelang sesi dimulai.</dd>'+
         '</dl></div>'+
       '</div>';
-    $('ks-info-overlay').hidden=false;
+    /* Lewat popupInfo supaya judul dan tombolnya selalu dipasang ulang. Dulu
+       tombolnya bisa tersisa dari pop-up lain (misal "Chat Admin Yudhis"). */
+    popupInfo({ikon:'&#128197;', judul:'Cara Mengajukan Konsultasi',
+      sub:'Baca sebentar sebelum memilih jadwal',
+      tombol:'Saya Paham, Lihat Jadwal', isi:isi});
   };
-  if($('ks-info-ok'))$('ks-info-ok').onclick=()=>{ $('ks-info-overlay').hidden=true; };
 
   /* Pop-up penjelasan untuk member Private yang menekan Ajukan Slot. */
   /* Pop-up serbaguna bergaya website — menggantikan kotak bawaan browser
@@ -4270,9 +4290,9 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
       ikon:'&#128274;',
       judul:'Konsultasi 1-on-1',
       sub:'Benefit paket Lifetime & Eksklusif',
-      tombol:'Lihat Pilihan Kelas',
+      tombol:TBL_GABUNG,
       batal:'Nanti Saja',
-      aksi:()=>{ go('kelas'); },
+      aksi:keGabung,
       isi:
       '<p><b>Konsultasi 1-on-1 adalah benefit paket Lifetime &amp; Eksklusif.</b></p>'+
       '<p>Sesi ini bukan kelas grup &mdash; kamu ngobrol empat mata dengan mentor '+
@@ -4282,7 +4302,7 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
         '<li><b>Eksklusif</b> &mdash; prioritas, plus bisa ajukan waktu di luar jadwal</li>'+
       '</ul>'+
       '<p style="margin-top:12px;">Kamu belum punya akses ke fitur ini. '+
-      'Lihat pilihan paketnya dulu, yuk.</p>'
+      'Tanya admin dulu soal pilihan paketnya, yuk.</p>'
     });
   }
 
@@ -4392,8 +4412,10 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
       if(!m) return null;
       const t=String(x.tgl||'').split('-');
       if(t.length!==3) return null;
-      const mulai=new Date(+t[0],(+t[1])-1,+t[2],+m[1],+m[2],0,0);
-      return Math.round((mulai.getTime()-Date.now())/60000);
+      /* Jadwal ditulis dalam WIB (UTC+7), jadi jangan ikut jam perangkat —
+         member di WITA/WIT dulu ditolak 1-2 jam lebih awal. */
+      const mulai=Date.UTC(+t[0],(+t[1])-1,+t[2],+m[1]-7,+m[2]);
+      return Math.round((mulai-Date.now())/60000);
     }catch(e){ return null; }
   }
   /* Batas ajuan: paling lambat 1 jam sebelum sesi dimulai. */
@@ -4516,6 +4538,14 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
   /* ================= KELAS =================
      produk.json sengaja tidak dienkripsi: tab ini harus bisa dibuka
      pengunjung umum yang belum punya kode apa pun. */
+  /* SAKLAR TAB KELAS — false = tab, tautan, dan tombol yang menuju Kelas
+     disembunyikan (permintaan Radit, 29 Des 2026). Ubah ke true untuk
+     menampilkannya lagi; di admin.html ada saklar bernama sama. */
+  const KELAS_AKTIF=false;
+  const TBL_GABUNG=KELAS_AKTIF?'Lihat Pilihan Kelas':'Tanya Admin Cara Gabung';
+  function keGabung(){ if(KELAS_AKTIF)go('kelas'); else window.__konsul('a3'); }
+  window.__keGabung=keGabung;
+  if(!KELAS_AKTIF)document.querySelectorAll('[data-khusus-kelas]').forEach(e=>e.remove());
   const PRD_URL='produk.json';
   let prdCache=null, prdPilih=null, byrPilih=null;
 
@@ -4733,6 +4763,15 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
     const h=String(location.hash||'');
     let m=h.match(/^#kelas=(.+)$/);
     if(m){
+      if(!KELAS_AKTIF){
+        /* Tautan kelas lama yang sudah terlanjur dibagikan. */
+        go('beranda');
+        popupInfo({ikon:'&#127891;', judul:'Halaman Kelas Sedang Ditutup',
+          sub:'Untuk sementara', tombol:TBL_GABUNG, batal:'Nanti Saja', aksi:keGabung,
+          isi:'<p>Halaman kelas FNC Academy sedang tidak ditampilkan. '+
+              'Untuk info paket dan cara gabung, langsung tanya admin saja ya.</p>'});
+        return true;
+      }
       const id=decodeURIComponent(m[1]);
       try{
         const c=await loadProduk();
@@ -5896,11 +5935,13 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
     el.classList.add('anim-in');
   }
   function go(view){
+    if(view==='kelas' && !KELAS_AKTIF)view='beranda';
     /* Tab boleh dibuka semua. Pengamannya bukan di sini, melainkan pada
        berkasnya: isi Rekap, Materi, Analisa, dan Berita Eksklusif
        terenkripsi, dan pengguna percobaan tidak punya kuncinya. */
     /* Jurnal & Statistik butuh profil dulu */
     if((view==='journal'||view==='dashboard') && !profil){
+      profilTujuan=view;
       bukaProfil(view==='journal'
         ? 'Jurnal butuh profil supaya catatan trade-mu punya identitas.'
         : 'Statistik dihitung dari jurnal — buat profil dulu ya.');
@@ -5950,7 +5991,7 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
     $('profil-overlay').hidden=false;
     setTimeout(()=>$('profil-nama').focus(),120);
   }
-  window.__bukaProfil=()=>bukaProfil();
+  window.__bukaProfil=()=>{ profilTujuan='accounts'; bukaProfil(); };
   $('profil-save').onclick=async()=>{
     const n=$('profil-nama').value.trim();
     if(!n){ $('profil-err').hidden=false; $('profil-nama').focus(); return; }
@@ -6564,13 +6605,13 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
     popupInfo({
       ikon:'&#128200;',
       judul:'Analisa Harian',
-      sub:'Khusus member Private & Eksklusif',
-      tombol:'Lihat Pilihan Kelas',
+      sub:'Khusus member Eksklusif',
+      tombol:TBL_GABUNG,
       batal:'Nanti Saja',
-      aksi:()=>{ go('kelas'); },
+      aksi:keGabung,
       isi:'<p>Analisa harian <b>'+esc(p.nama)+'</b> dibahas tuntas oleh mentor FNC &mdash; '+
           'lengkap dengan alasan di balik setiap level yang ditandai.</p>'+
-          '<p style="margin-top:10px;">Tersedia untuk member <b>Private</b> dan '+
+          '<p style="margin-top:10px;">Tersedia untuk member '+
           '<b>Eksklusif</b>. Kamu tetap bisa pakai chart dan harga di Beranda '+
           'kapan saja, gratis.</p>'
     });
@@ -6657,12 +6698,12 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
     const nama=(mkPilihCari&&mkPilihCari.n)||'pair ini';
     popupInfo({
       ikon:'&#128200;', judul:'Analisa Harian',
-      sub:'Khusus member Private & Eksklusif',
-      tombol:'Lihat Pilihan Kelas', batal:'Nanti Saja',
-      aksi:()=>{ go('kelas'); },
+      sub:'Khusus member Eksklusif',
+      tombol:TBL_GABUNG, batal:'Nanti Saja',
+      aksi:keGabung,
       isi:'<p>Analisa harian <b>'+esc(nama)+'</b> dibahas tuntas oleh mentor FNC '+
           '&mdash; lengkap dengan alasan di balik setiap level yang ditandai.</p>'+
-          '<p style="margin-top:10px;">Tersedia untuk member <b>Private</b> dan '+
+          '<p style="margin-top:10px;">Tersedia untuk member '+
           '<b>Eksklusif</b>. Chart dan harga di Beranda tetap bisa kamu pakai '+
           'kapan saja, gratis.</p>'
     });
@@ -7002,18 +7043,20 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
           'Rutin klik <b>Backup</b> di tab Jurnal supaya aman.</p>'+
           '<div style="border-top:1px solid var(--line);margin-top:14px;padding-top:13px;">'+
           '<div style="font-size:11.5px;color:var(--gray);margin-bottom:9px;">Akses saat ini: <b>'+
-          (tier==='eks'?'Eksklusif':'Private')+'</b></div>'+
+          (tier==='eks'?'Eksklusif':(tier==='umum'?'Umum':'Private'))+'</b></div>'+
           '<div style="display:flex;gap:8px;flex-wrap:wrap;">'+
-          (tier==='eks'?'':'<button class="btn sm" onclick="window.__bukaUpgrade()">Punya Kode Eksklusif?</button>')+
-          '<button class="btn ghost sm" onclick="window.__keluarAkses()">Keluar / Ganti Kode</button>'+
+          (tier==='eks'?'':'<button class="btn sm" onclick="window.__bukaUpgrade()">'+
+            (tier==='umum'?'Masukkan Kode':'Punya Kode Eksklusif?')+'</button>')+
+          (tier==='umum'?'':'<button class="btn ghost sm" onclick="window.__keluarAkses()">Keluar / Ganti Kode</button>')+
           '</div></div>'
         : '<p style="font-size:13px;color:var(--slate-2);line-height:1.65;margin:0 0 12px;">'+
           'Belum ada profil. Buat dulu supaya bisa mulai mencatat jurnal.</p>'+
           '<button class="btn" onclick="window.__bukaProfil()">Buat Profil</button>'+
           '<div style="border-top:1px solid var(--line);margin-top:14px;padding-top:13px;'+
           'display:flex;gap:8px;flex-wrap:wrap;">'+
-          (tier==='eks'?'':'<button class="btn sm" onclick="window.__bukaUpgrade()">Punya Kode Eksklusif?</button>')+
-          '<button class="btn ghost sm" onclick="window.__keluarAkses()">Keluar / Ganti Kode</button></div>';
+          (tier==='eks'?'':'<button class="btn sm" onclick="window.__bukaUpgrade()">'+
+            (tier==='umum'?'Masukkan Kode':'Punya Kode Eksklusif?')+'</button>')+
+          (tier==='umum'?'':'<button class="btn ghost sm" onclick="window.__keluarAkses()">Keluar / Ganti Kode</button>')+'</div>';
     }
   }
   /* ---------- TIER ---------- */
@@ -7385,7 +7428,7 @@ function fncNormKode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
             '<p style="margin-top:10px;">Punya kode baru dari admin? Masukkan lewat '+
             'tab <b>Profil</b> untuk membuka kembali isi khusus member.</p>',
         tombol:'Ke Tab Profil', batal:'Nanti Saja',
-        aksi:()=>{ go('info'); }
+        aksi:()=>{ go('accounts'); }
       }); }catch(e){} },700);
     }else if(unlocked===true){
       $('shell').classList.remove('locked');
